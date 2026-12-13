@@ -1,5 +1,5 @@
 // network first, saved copy when offline
-const CACHE = 'few-os-c0ff8359';
+const CACHE = 'few-os-a4b05888';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))));
 self.addEventListener('fetch', (e) => {
