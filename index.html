@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Few OS">
 <meta name="theme-color" content="#ebe8e3">
 <title>Few OS</title>
@@ -112,6 +112,8 @@ body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 #app>div{width:100%!important;height:100vh!important;height:100dvh!important;max-width:520px;margin:0 auto;border:0!important;border-radius:0!important}
 .mx-scroll{padding-top:calc(env(safe-area-inset-top) + 16px)!important;padding-bottom:calc(env(safe-area-inset-bottom) + 120px)!important;-webkit-overflow-scrolling:touch}
 .mx-bar{bottom:calc(env(safe-area-inset-bottom) + 10px)!important}
+@media (display-mode:standalone){html,body{height:100vh}#app>div{height:100vh!important}}
+.mx-lt::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:rgba(0,0,0,.32);z-index:60;pointer-events:none}
 #app input,#app textarea{-webkit-appearance:none;appearance:none}
 #app input[type=date],#app input[type=time]{-webkit-appearance:auto;appearance:auto}
 </style>
