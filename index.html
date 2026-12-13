@@ -254,7 +254,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 <div style="display:flex;align-items:center;gap:10px"><button class="mx-b mx-round" onClick="{{goProjects}}" aria-label="Back to projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button><h1 style="margin:0;flex:1;font-size:19px;font-weight:500">{{cur.name}}</h1><button class="mx-b" onClick="{{cur.edit}}" style="min-height:44px;color:var(--mut)">Edit</button><button class="mx-b" onClick="{{cur.remove}}" style="min-height:44px;color:var(--tred)">Delete</button></div>
 <div class="mx-card" style="padding:16px 18px;margin:16px 0"><div style="color:var(--mut)">{{cur.why}}</div><div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="flex:1;height:6px;border-radius:3px;background:var(--soft)"><span class="mx-fill" style="display:block;width:{{cur.pct}}%;height:6px;border-radius:3px;background:var(--dark)"></span></span><span>{{cur.pct}}%</span></div></div>
 <h2 style="margin:0 0 8px;font-size:18px;font-weight:500">Tasks in this project</h2>
-<sc-for list="{{cur.groups}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.named}}" hint-placeholder-val="{{false}}"><h3 style="margin:14px 0 8px;font-size:14px;font-weight:600;color:var(--mut)">{{g.name}}</h3></sc-if><sc-for list="{{g.items}}" as="t" hint-placeholder-count="3"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{t.acts}}" as="a" hint-placeholder-count="3"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div>
+<sc-for list="{{cur.groups}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.named}}" hint-placeholder-val="{{false}}"><div style="display:flex;align-items:center;min-height:36px;margin:8px 0 4px"><h3 style="flex:1;margin:0;font-size:14px;font-weight:600;color:var(--mut)">{{g.name}}</h3><sc-if value="{{g.empty}}" hint-placeholder-val="{{false}}"><button class="mx-b" onClick="{{g.remove}}" aria-label="{{g.gone}}" style="flex:none;width:36px;height:36px;text-align:center;color:var(--mut)">&#215;</button></sc-if></div></sc-if><sc-for list="{{g.items}}" as="t" hint-placeholder-count="3"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{t.acts}}" as="a" hint-placeholder-count="3"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div>
 <div class="mx-card mx-front {{t.cls}}" style="display:flex;align-items:flex-start;padding:10px 18px 14px 8px">
 <button class="mx-b" onClick="{{t.toggle}}" aria-label="{{t.aria}}" style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><span style="display:flex;width:22px;height:22px;border-radius:50%;border:2px solid {{t.ring}};box-sizing:border-box;background:{{t.box}}"></span></button>
 <button class="mx-b" onClick="{{t.show}}" style="flex:1;min-width:0;padding-top:10px">
@@ -263,6 +263,7 @@ body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 <span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><sc-for list="{{t.chips}}" as="c" hint-placeholder-count="3"><span style="display:flex;gap:5px;align-items:center;padding:2px 9px;border-radius:9px;background:{{c.bg}};font-size:12px;color:{{c.color}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>{{c.text}}</span></sc-for></span>
 <sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{t.photo}}" alt="Task photo" style="width:64px;height:64px;object-fit:cover;border-radius:12px;margin-top:6px"></sc-if>
 </button></div></div></sc-for></sc-for>
+<button class="mx-b" onClick="{{newSection}}" style="display:block;width:100%;min-height:44px;margin:8px 0;text-align:center;font-size:13px;color:var(--mut)">+ New section</button>
 <button class="mx-b" onClick="{{openQuick}}" style="width:100%;text-align:center;min-height:48px;border-radius:22px;border:1.5px dashed var(--mut)">+ Add task to project</button>
 <h2 style="margin:18px 0 8px;font-size:18px;font-weight:500">Notes</h2>
 <sc-for list="{{curNotes}}" as="n" hint-placeholder-count="1"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{n.acts}}" as="a" hint-placeholder-count="2"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div><button class="mx-b mx-card mx-front" onClick="{{n.open}}" style="display:block;width:100%;padding:14px 18px"><span style="display:block">{{n.title}}</span><span style="display:block;color:var(--mut);font-size:13px">{{n.preview}}</span></button></div></sc-for>
@@ -925,8 +926,9 @@ renderVals() {
   const q = s.q.trim().toLowerCase();
   const allProjects = s.projects.map((p) => {
     const its = s.tasks.filter((t) => t.pid === p.id || (!t.pid && p.name.toLowerCase() === 'inbox')), dn = its.filter((t) => t.done).length;
-    const names = (p.sections || []).filter((n) => its.some((t) => t.sec === n));
-    const groups = [''].concat(names).map((name) => ({ id: name || 'none', name, named: !!name, items: its.filter((t) => (names.includes(t.sec) ? t.sec : '') === name).sort((x, y) => this.order(x, y)).map(view) })).filter((g) => g.items.length);
+    const names = p.sections || [];
+    const groups = [''].concat(names).map((name) => ({ id: name || 'none', name, named: !!name, items: its.filter((t) => (names.includes(t.sec) ? t.sec : '') === name).sort((x, y) => this.order(x, y)).map(view) })).filter((g) => g.items.length || g.named)
+      .map((g) => ({ ...g, empty: !g.items.length, gone: 'Delete section: ' + g.name, remove: () => this.remove(g.name, { projects: s.projects.map((x) => x.id === p.id ? { ...x, sections: (x.sections || []).filter((n) => n !== g.name) } : x) }) }));
     return { ...p, groups, color: typeColor[p.type], why: p.why || 'No description', count: dn + '/' + its.length, pct: its.length ? Math.round(dn / its.length * 100) : 0, items: its.slice().sort((x, y) => this.order(x, y)).map(view), open: set({ pid: p.id, screen: 'project' }), edit: () => projectForm(p), remove: () => removeProject(p), acts: [act('Edit', () => projectForm(p)), del(() => removeProject(p))] };
   });
   const projects = screen === 'home' && q ? allProjects.filter((p) => (p.name + p.why).toLowerCase().includes(q)) : allProjects;
@@ -1222,15 +1224,20 @@ renderVals() {
     const isHabit = sh.kind === 'habit';
     const presets = [['Incline walking', 'steps', 19000, 1000, 'green'], ['Water', 'ml', 2000, 250, 'blue'], ['Reading', 'pages', 20, 5, 'orange'], ['Meditation', 'min', 10, 5, 'purple']];
     form = {
-      title: (sh.id ? 'Edit ' : 'New ') + sh.kind, isHabit, isProject: sh.kind === 'project', name: sh.name, why: sh.why || '', goal: sh.goal || '', step: sh.step || '', error: sh.error, saveLabel: sh.id ? 'Save' : 'Add ' + sh.kind, namePh: isHabit ? 'Habit name' : sh.kind === 'folder' ? 'Folder name' : 'Project name',
+      title: (sh.id ? 'Edit ' : 'New ') + sh.kind, isHabit, isProject: sh.kind === 'project', name: sh.name, why: sh.why || '', goal: sh.goal || '', step: sh.step || '', error: sh.error, saveLabel: sh.id ? 'Save' : 'Add ' + sh.kind, namePh: isHabit ? 'Habit name' : sh.kind === 'folder' ? 'Folder name' : sh.kind === 'section' ? 'Section name' : 'Project name',
       typeName: (e) => put({ name: e.target.value, error: '' }), typeWhy: (e) => put({ why: e.target.value }), typeGoal: (e) => put({ goal: e.target.value, error: '' }), typeStep: (e) => put({ step: e.target.value, error: '' }),
       hasPresets: isHabit && !sh.id, presets: presets.map((p) => ({ id: p[0], label: p[0], pick: () => put({ name: p[0], unit: p[1], goal: String(p[2]), step: String(p[3]), color: p[4], error: '' }) })),
-      chips: sh.kind === 'folder' ? [] : isHabit ? ['steps', 'ml', 'pages', 'min', 'hr', 'times'].map((u) => chip(u, sh.unit === u, () => put({ unit: u }))) : ['Study', 'Work', 'Want', 'Personal'].map((t) => chip(t, sh.type === t, () => put({ type: t }))),
+      chips: sh.kind === 'folder' || sh.kind === 'section' ? [] : isHabit ? ['steps', 'ml', 'pages', 'min', 'hr', 'times'].map((u) => chip(u, sh.unit === u, () => put({ unit: u }))) : ['Study', 'Work', 'Want', 'Personal'].map((t) => chip(t, sh.type === t, () => put({ type: t }))),
       colors: Object.entries(this.colors()).map(([name, c]) => ({ id: name, name, bg: 'rgb(' + c + ')', ring: sh.color === name ? '0 0 0 2px var(--bg), 0 0 0 4px var(--ink)' : 'none', pick: () => put({ color: name }) })),
       save: () => {
         const name = sh.name.trim();
         if (!name) { put({ error: 'Type a name first.' }); return; }
         if (sh.kind === 'folder') { this.setState({ sheet: null, folders: s.folders.concat([{ id: this.newId('f'), name }]) }); }
+        else if (sh.kind === 'section') {
+          const has = (proj(sh.pid) || {}).sections || [];
+          if (has.some((n) => n.toLowerCase() === name.toLowerCase())) { put({ error: 'This section already exists.' }); return; }
+          this.setState({ sheet: null, projects: s.projects.map((x) => x.id === sh.pid ? { ...x, sections: has.concat([name]) } : x) });
+        }
         else if (isHabit) {
           const goal = Number(sh.goal), step = Number(sh.step);
           if (!(goal > 0) || !(step > 0)) { put({ error: 'Goal and tap amount must be numbers above 0.' }); return; }
@@ -1421,7 +1428,7 @@ renderVals() {
     toggleTheme: set({ theme: theme === 'dark' ? 'light' : 'dark' }),
     isHome: screen === 'home', isProjects: screen === 'projects', isProject: screen === 'project', isCal: screen === 'calendar', isHabits: screen === 'habits', isHabit: screen === 'habit', isNotes: screen === 'notes', isNote: screen === 'note',
     goProjects: set({ screen: 'projects' }), goHabits: set({ screen: 'habits' }), goHome: set({ screen: 'home' }), goCal: set({ screen: 'calendar' }), goNotes: set({ screen: 'notes', menu: null }),
-    newProject: () => projectForm(null), newHabit: () => habitForm(null), sheet: !!sh, form, closeSheet: set({ sheet: null }),
+    newProject: () => projectForm(null), newSection: () => this.setState({ sheet: { kind: 'section', id: null, pid: s.pid, name: '', error: '' } }), newHabit: () => habitForm(null), sheet: !!sh, form, closeSheet: set({ sheet: null }),
     ...folderProps, noteList: shownNotes, noNotes: notesInView === 0 && view_ !== 'folders', noNotesText: !s.notes.length ? 'No notes yet. Press New note to write one.' : openFolder ? 'This folder is empty.' : 'No notes match. Try another word.', nq: s.nq, typeNoteSearch: (e) => this.setState({ nq: e.target.value }), curNotes, note,
     newNote: () => { const id = this.newId('n'), custom = s.folders.some((f_) => f_.id === s.folder) ? s.folder : null, inProject = s.folder && s.folder.startsWith('p:') ? s.folder.slice(2) : null; this.setState({ notes: [{ id, title: '', folder: custom, pid: inProject, task: null, blocks: [] }].concat(s.notes), nid: id, screen: 'note', menu: null }); this.focusNext = { id: 'title' }; },
     newProjectNote: () => { const id = this.newId('n'); this.setState({ notes: [{ id, title: '', pid: s.pid, task: null, blocks: [] }].concat(s.notes), nid: id, screen: 'note', menu: null }); this.focusNext = { id: 'title' }; },
