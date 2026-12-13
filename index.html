@@ -42,6 +42,70 @@ body{margin:0}
 .mx-col{transform-origin:bottom;animation:mx-rise .55s cubic-bezier(.22,1,.36,1) backwards}
 .mx-cell{transition:background-color .45s ease,box-shadow .2s ease}
 @media (prefers-reduced-motion:reduce){.mx-lt *,.mx-dk *{animation:none!important;transition:none!important}}
+.mx-sw{position:relative;margin-bottom:8px}
+.mx-acts{position:absolute;top:0;bottom:0;right:0;display:flex;gap:6px;visibility:hidden}
+.mx-sw.open .mx-acts,.mx-sw.drag .mx-acts,.mx-acts:focus-within{visibility:visible}
+.mx-act{min-width:64px;padding:0 10px;border-radius:18px;text-align:center;font-size:13px}
+.mx-front,.mx-front.mx-b{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.mx-b.mx-front:active{transform:none}
+.mx-fab,.mx-radial{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}
+.mx-qs{transition:opacity .15s ease}
+.mx-dk{--bg:#050506;--card:rgba(32,32,36,.72);--solid:rgba(20,20,23,.86);--front:#161619;--edge:rgba(255,255,255,.11);--ink:#f5f5f7;--mut:#a4a4ad;--soft:rgba(255,255,255,.10);--dark:#f5f5f7;--ondark:#0a0a0b;--raise:rgba(255,255,255,.08);--sh:0 18px 34px -20px rgba(0,0,0,.95);--haze1:rgba(225,230,245,.17);--haze2:rgba(150,160,190,.10);--g0:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+.mx-lt{--bg:#e8e8eb;--card:rgba(255,255,255,.66);--solid:rgba(250,250,252,.90);--front:#f7f7f9;--edge:rgba(255,255,255,.95);--ink:#0c0c0e;--mut:#54545c;--soft:rgba(0,0,0,.08);--dark:#0c0c0e;--ondark:#fbfbfc;--raise:rgba(0,0,0,.055);--sh:0 16px 30px -20px rgba(20,22,40,.45);--haze1:rgba(255,255,255,.95);--haze2:rgba(110,118,145,.20);--g0:rgba(0,0,0,.07);--line:rgba(0,0,0,.14)}
+.mx-haze{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 34% at 88% -4%,var(--haze1),transparent 70%),radial-gradient(90% 40% at 50% 108%,var(--haze1),transparent 72%),radial-gradient(60% 45% at -12% 48%,var(--haze2),transparent 70%)}
+.mx-card{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.015)),var(--card);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),var(--sh)}
+.mx-front.mx-card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.008)),var(--front)}
+.mx-sheet.mx-card,.mx-qs.mx-card,.mx-dialog.mx-card{background:var(--solid);-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%)}
+.mx-scrim{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.mx-fab{box-shadow:0 0 0 1px var(--edge),0 0 28px var(--haze1),var(--sh)}
+.mx-rad .mx-radial{opacity:0;visibility:hidden;pointer-events:none;transform:translate(var(--fx),var(--fy)) scale(.35);transition:transform .34s cubic-bezier(.34,1.45,.5,1),opacity .18s ease,visibility .34s,background-color .12s ease,color .12s ease}
+.mx-rad.open .mx-radial{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.mx-rad.open .mx-radial:nth-child(2){transition-delay:25ms}.mx-rad.open .mx-radial:nth-child(3){transition-delay:50ms}.mx-rad.open .mx-radial:nth-child(4){transition-delay:75ms}.mx-rad.open .mx-radial:nth-child(5){transition-delay:100ms}
+.mx-rad.open .mx-radial.hot{transform:scale(1.3);transition-delay:0s;background:var(--dark)!important;color:var(--ondark)!important;box-shadow:0 0 30px var(--haze1),0 0 12px rgba(255,255,255,.35)}
+.mx-radlabel{position:absolute;left:0;right:0;bottom:232px;text-align:center;font-size:22px;font-weight:600;pointer-events:none;opacity:0;transition:opacity .12s ease}
+.mx-radlabel.show{opacity:1}
+.mx-edge{position:absolute;left:0;top:0;bottom:110px;width:20px;touch-action:pan-y;z-index:2}
+.mx-screen{animation:mx-fwd .3s cubic-bezier(.22,1,.36,1);min-height:100%}
+.mx-screen>*{animation:none}
+.mx-isback .mx-screen{animation-name:mx-bwd}
+@keyframes mx-fwd{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes mx-bwd{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.mx-folder{position:relative;display:block;width:100%;height:124px}
+.mx-fback{position:absolute;left:6px;right:6px;top:6px;bottom:4px;border-radius:18px;background:linear-gradient(180deg,#34343a,#17171a);border:1px solid var(--edge)}
+.mx-fback:before{content:"";position:absolute;left:0;top:-9px;width:46%;height:16px;border-radius:12px 12px 0 0;background:#34343a}
+.mx-paper{position:absolute;top:12px;width:56%;height:80px;border-radius:10px;background:#f2f2f4;color:#26262a;font-size:8px;line-height:1.35;padding:7px 8px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.mx-ffront{position:absolute;left:0;right:0;bottom:0;height:74px;border-radius:6px 16px 18px 18px;background:linear-gradient(180deg,rgba(120,120,130,.55),rgba(28,28,32,.93));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 24px -14px rgba(0,0,0,.9);color:#fff}
+.mx-ffront:before{content:"";position:absolute;left:-1px;top:-11px;width:44%;height:11px;border-radius:12px 14px 0 0;background:rgba(112,112,122,.62);border:1px solid rgba(255,255,255,.18);border-bottom:0}
+.mx-lt .mx-fback,.mx-lt .mx-fback:before{background:#b9b9c1}
+.mx-lt .mx-ffront{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(214,214,220,.95));color:#0c0c0e;border-color:#fff}
+.mx-lt .mx-ffront:before{background:rgba(255,255,255,.8);border-color:#fff}
+.mx-tline{position:absolute;left:61px;top:0;width:3px;border-radius:2px}
+.mx-zone{position:absolute;left:44px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-align:center;overflow:hidden}
+.mx-hl{position:absolute;left:0;right:0;top:0;white-space:pre;overflow:hidden;color:transparent;pointer-events:none;font-family:inherit}
+.mx-hl .mx-mark{background:rgba(56,130,222,.55);border-radius:6px;box-shadow:0 0 0 2px rgba(56,130,222,.55)}
+.mx-tiles{position:absolute;left:52px;right:52px;bottom:98px;display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:none}
+.mx-rad.mx-tiles .mx-radial{transform:translateY(22px) scale(.92)}
+.mx-rad.open.mx-tiles .mx-radial{transform:none}
+.mx-rad.open.mx-tiles .mx-radial.hot{transform:scale(1.06)}
+@keyframes mx-wave{0%{opacity:0;transform:scale(0)}65%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:none}}
+.mx-wave{animation:mx-wave .32s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){.mx-lt *,.mx-dk *{animation:none!important;transition:none!important}}
+.mx-dk{--bg:#040405;--card:rgba(20,20,24,.52);--front:rgba(20,20,24,.70);--mut:#b6b6bf;--edge:rgba(255,255,255,.14);--fade:rgba(4,4,5,.5);--fog1:rgba(236,240,250,.66);--fog2:rgba(205,212,230,.27);--fog3:rgba(255,255,255,.50);--grain:.13}
+.mx-lt{--bg:#cfd0d5;--card:rgba(255,255,255,.56);--front:rgba(250,250,252,.78);--mut:#44444c;--fade:rgba(215,216,221,.55);--fog1:rgba(255,255,255,.98);--fog2:rgba(255,255,255,.72);--fog3:rgba(78,82,98,.36);--grain:.10}
+.mx-haze{overflow:hidden;background:none}
+.mx-haze:before{content:"";position:absolute;inset:-12%;background:radial-gradient(105% 40% at 50% 86%,var(--fog1),var(--fog2) 46%,transparent 76%),radial-gradient(70% 32% at 86% 10%,var(--fog3),transparent 72%),radial-gradient(90% 17% at 8% 46%,var(--fog2),transparent 72%),radial-gradient(75% 13% at 92% 66%,var(--fog2),transparent 72%),radial-gradient(50% 22% at 4% 8%,var(--fog2),transparent 70%);animation:mx-drift 16s ease-in-out infinite alternate}
+.mx-haze:after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix type=%27saturate%27 values=%270%27/%3E%3C/filter%3E%3Crect width=%27160%27 height=%27160%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");opacity:var(--grain);mix-blend-mode:overlay}
+.mx-s-notes .mx-haze,.mx-s-habits .mx-haze,.mx-s-habit .mx-haze,.mx-s-note .mx-haze{transform:scaleX(-1)}
+@keyframes mx-drift{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(3%,-2%,0) scale(1.07)}}
+.mx-card{background:linear-gradient(165deg,rgba(255,255,255,.12),rgba(255,255,255,.015) 52%,rgba(255,255,255,.05)),var(--card)}
+.mx-front.mx-card{background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.012) 52%,rgba(255,255,255,.045)),var(--front)}
+.mx-fade{background:linear-gradient(transparent,var(--fade))}
+.mx-sheet.mx-editpop{animation:mx-pop .24s cubic-bezier(.22,1,.36,1)}
+.mx-dk{--p1:#ff5a52;--p2:#f5c518}
+.mx-front.mx-card.mx-late{background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(255,255,255,0) 55%),#6e1a17;border-color:#e0554c;--mut:rgba(255,255,255,.86);--ink:#fff;--raise:rgba(0,0,0,.28);--study:#fff;--work:#fff;--want:#fff;--habit:#fff;--p1:#fff;--p2:#ffe27a;color:#fff}
+.mx-lt .mx-front.mx-card.mx-late{background:#f6c6c2;border-color:#c62a23;--mut:#4d1512;--ink:#2b0b09;--raise:rgba(255,255,255,.6);--study:#2b0b09;--work:#2b0b09;--want:#2b0b09;--habit:#2b0b09;--p1:#8c140f;--p2:#6b5200;color:#2b0b09}
+.mx-lt{--p1:#c62a23;--p2:#8a6a00}
+@media (prefers-reduced-motion:reduce){.mx-haze:before{animation:none!important}}
 
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
@@ -56,41 +120,48 @@ body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 <div id="app"></div>
 <template id="tpl">
 <div ref="{{rootRef}}" class="{{themeClass}}" style="width:390px;height:{{h}}px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Schibsted Grotesk','IBM Plex Sans Thai',sans-serif;font-size:14px;line-height:1.5;border-radius:52px;border:2px solid var(--edge);box-sizing:border-box">
+<div class="mx-haze" aria-hidden="true"></div>
+<sc-if value="{{canBack}}" hint-placeholder-val="{{false}}"><div class="mx-edge" aria-hidden="true"></div></sc-if>
 <div class="mx-scroll" style="position:absolute;top:0;left:0;right:0;bottom:0;overflow-y:auto;scrollbar-width:none;box-sizing:border-box;padding:40px 16px 120px">
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}"><div class="mx-screen">
 <div style="display:flex;align-items:center;gap:8px">
-<h1 style="margin:0;flex:1;font-size:24px;font-weight:500;letter-spacing:-.02em">Welcome back</h1>
+<div style="flex:1"><h1 style="margin:0;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.2">Today</h1><div style="color:var(--mut);font-size:13px">{{todayLabel}}</div></div>
 <button class="mx-b mx-round" onClick="{{toggleTheme}}" aria-label="Switch light and dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.500Z"></path></svg></button>
 <button class="mx-b mx-round" onClick="{{goCal}}" aria-label="Open schedule"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="4"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></button>
 </div>
 <label class="mx-card" style="display:flex;align-items:center;gap:10px;height:48px;border-radius:24px;padding:0 16px;margin-top:14px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.500 16.500 4 4"></path></svg><input class="mx-in" aria-label="Search projects or tasks" value="{{q}}" onChange="{{typeSearch}}" placeholder="Search project, task..." style="flex:1;min-width:0;height:44px"></label>
-<div class="mx-card" style="display:flex;justify-content:space-between;align-items:center;padding:14px;margin-top:12px">
+<div class="mx-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;margin-top:12px">
 <div><div style="line-height:1.35">See your<br>performance</div><button class="mx-b" onClick="{{goHabits}}" style="margin-top:10px;height:36px;padding:0 16px;border-radius:18px;background:var(--dark);color:var(--ondark);font-size:13px">Check now</button></div>
 <div style="position:relative" role="img" aria-label="Habit goals reached per day, last 18 days">
-<div style="display:flex;gap:2px;align-items:flex-end"><sc-for list="{{perf}}" as="col" hint-placeholder-count="18"><span class="mx-col" style="display:flex;flex-direction:column;gap:2px;animation-delay:{{col.delay}}"><sc-for list="{{col.sq}}" as="s" hint-placeholder-count="6"><i class="mx-cell" style="width:9px;height:9px;border-radius:2px;background:{{s.c}}"></i></sc-for></span></sc-for></div>
-<span style="position:absolute;top:6px;left:56px;background:var(--raise);border-radius:12px;padding:1px 10px;font-size:12px;box-shadow:var(--sh);white-space:nowrap">{{delta}}</span>
+<div style="display:flex;gap:2px;align-items:flex-end"><sc-for list="{{perf}}" as="col" hint-placeholder-count="18"><span style="display:flex;flex-direction:column;gap:2px"><sc-for list="{{col.sq}}" as="s" hint-placeholder-count="6"><i class="mx-cell" style="width:9px;height:9px;border-radius:2px;background:{{s.c}}"></i></sc-for></span></sc-for></div>
+<sc-if value="{{delta}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:6px;left:56px;background:var(--raise);border-radius:12px;padding:1px 10px;font-size:12px;box-shadow:var(--sh);white-space:nowrap">{{delta}}</span></sc-if>
 </div>
 </div>
 <h2 style="margin:18px 0 8px;font-size:18px;font-weight:500">Projects</h2>
-<div style="display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 10px">
-<sc-for list="{{projects}}" as="p" hint-placeholder-count="3"><button class="mx-b mx-card" onClick="{{p.open}}" style="flex:none;width:214px;padding:5px 5px 12px">
-<sc-if value="{{p.chart}}" hint-placeholder-val="{{true}}"><svg width="200" height="122" viewBox="0 0 200 122" aria-hidden="true" style="display:block;background:var(--soft);border-radius:17px">
-<rect x="42" y="48" width="32" height="74" rx="7" fill="var(--mut)" opacity=".28"></rect><rect x="88" y="30" width="32" height="92" rx="7" fill="var(--dark)"></rect><rect x="134" y="58" width="32" height="64" rx="7" fill="var(--mut)" opacity=".28"></rect>
-<path d="M16 72 34 82 58 64 78 76 100 80 116 58 132 52 148 78 164 62 182 64" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round"></path><circle cx="16" cy="72" r="5" fill="var(--orange)"></circle><circle cx="182" cy="64" r="5" fill="var(--orange)"></circle>
-<g font-size="11" text-anchor="middle" fill="var(--ink)"><text x="58" y="42">30%</text><text x="104" y="24">12%</text><text x="150" y="52">32%</text></g></svg></sc-if>
-<sc-if value="{{p.tiles}}" hint-placeholder-val="{{false}}"><span style="display:flex;gap:14px;align-items:center;justify-content:center;width:200px;height:122px;background:var(--soft);border-radius:17px"><sc-for list="{{p.icons}}" as="ic" hint-placeholder-count="2"><span style="width:44px;height:44px;border-radius:12px;background:var(--raise);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{p.color}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic}}"></path></svg></span></sc-for></span></sc-if>
-<span style="display:block;padding:10px 8px 0"><span style="display:block;white-space:nowrap">{{p.name}}</span><span style="display:block;height:40px;overflow:hidden;font-size:13px;line-height:1.5;color:var(--mut)">{{p.why}}</span>
-<span style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="flex:1;height:4px;border-radius:2px;background:var(--soft)"><span class="mx-fill" style="display:block;width:{{p.pct}}%;height:4px;border-radius:2px;background:var(--dark)"></span></span><span style="font-size:12px;color:var(--mut)">{{p.pct}}%</span></span></span>
-</button></sc-for>
+<div style="display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 10px">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="2"><button class="mx-b mx-card" onClick="{{p.open}}" style="flex:none;width:190px;padding:12px 14px">
+<span style="display:block;font-size:12px;color:{{p.color}}">{{p.type}}</span><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</span><span style="display:block;font-size:13px;color:var(--mut)">{{p.count}} done</span>
+<span style="display:block;height:4px;border-radius:2px;background:var(--soft);margin-top:10px"><span class="mx-fill" style="display:block;width:{{p.pct}}%;height:4px;border-radius:2px;background:var(--dark)"></span></span></button></sc-for>
+<button class="mx-b" onClick="{{newProject}}" style="flex:none;width:150px;min-height:96px;border-radius:22px;border:1.5px dashed var(--mut);text-align:center;color:var(--mut)">+ New project</button>
 </div>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><h2 style="margin:0;font-size:18px;font-weight:500">Today's tasks</h2><button class="mx-b" onClick="{{toggleAll}}" style="min-height:44px">{{allLabel}}</button></div>
-<sc-for list="{{todayTasks}}" as="t" hint-placeholder-count="3"><button class="mx-b mx-card" onClick="{{t.toggle}}" aria-label="{{t.aria}}" style="display:flex;gap:12px;width:100%;padding:12px 14px 12px 12px;margin-bottom:8px">
-<i style="flex:none;width:4px;border-radius:2px;background:{{t.color}}"></i>
-<span style="flex:1"><span style="display:block">{{t.title}}</span><span style="display:block;color:var(--mut)">{{t.status}}</span><span style="display:flex;justify-content:space-between;margin-top:6px;font-size:13px"><span style="color:{{t.color}}">{{t.type}}</span><span style="color:var(--mut)">{{t.meta}}</span></span><sc-if value="{{t.rem}}" hint-placeholder-val="{{false}}"><span style="display:block;font-size:12px;color:var(--mut)">Reminder: {{t.rem}}</span></sc-if><sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{t.photo}}" alt="Task photo" style="width:64px;height:64px;object-fit:cover;border-radius:12px;margin-top:6px"></sc-if></span>
-<span style="flex:none;width:22px;height:22px;border-radius:50%;border:2px solid {{t.ring}};box-sizing:border-box;background:{{t.box}}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--ondark)" stroke-width="3" aria-hidden="true" style="display:block;opacity:{{t.tick}}"><path d="m6 12 4 4 8-8"></path></svg></span>
-</button></sc-for>
-<sc-if value="{{noTasks}}" hint-placeholder-val="{{false}}"><div style="color:var(--mut);padding:8px 2px">No matching tasks. Try another word, or press + to add one.</div></sc-if>
+<div style="position:relative;display:flex;align-items:center;gap:8px;margin:6px 0 8px"><h2 style="margin:0;flex:1;font-size:18px;font-weight:600">Tasks</h2>
+<button class="mx-b" onClick="{{toggleSort}}" aria-expanded="{{sortOpen}}" style="display:flex;gap:6px;align-items:center;height:40px;padding:0 14px;border-radius:20px;background:var(--raise);font-size:13px"><span style="color:var(--mut)">Sort by</span><span style="font-weight:600">{{sortLabel}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button class="mx-b" onClick="{{openQuick}}" style="min-height:40px;padding:0 4px">+ Add</button>
+<sc-if value="{{sortOpen}}" hint-placeholder-val="{{false}}"><div class="mx-card mx-pop mx-dialog" role="menu" style="position:absolute;right:44px;top:46px;z-index:3;width:190px;padding:6px;border-radius:18px"><sc-for list="{{sorts}}" as="x" hint-placeholder-count="5"><button class="mx-b" role="menuitem" onClick="{{x.pick}}" style="display:flex;justify-content:space-between;width:100%;min-height:44px;align-items:center;padding:0 12px;border-radius:12px;background:{{x.bg}};font-weight:{{x.fw}}"><span>{{x.label}}</span><span style="font-size:12px;color:var(--mut)">{{x.count}}</span></button></sc-for></div></sc-if>
+</div>
+<sc-for list="{{todayTasks}}" as="t" hint-placeholder-count="3"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{t.acts}}" as="a" hint-placeholder-count="3"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div>
+<div class="mx-card mx-front {{t.cls}}" style="display:flex;align-items:flex-start;padding:6px 10px 10px 4px">
+<button class="mx-b" onClick="{{t.toggle}}" aria-label="{{t.aria}}" style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><span style="display:flex;width:22px;height:22px;border-radius:50%;border:2px solid {{t.ring}};box-sizing:border-box;background:{{t.box}}"></span></button>
+<button class="mx-b" onClick="{{t.show}}" style="flex:1;min-width:0;padding-top:10px">
+<span style="display:block;font-size:15px;text-decoration:{{t.deco}};overflow-wrap:anywhere">{{t.title}} <span style="display:inline-block;margin-left:4px;font-size:12px;color:var(--mut);white-space:nowrap">{{t.durText}}</span></span>
+<sc-if value="{{t.desc}}" hint-placeholder-val="{{false}}"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--mut);overflow-wrap:anywhere">{{t.desc}}</span></sc-if>
+<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><sc-for list="{{t.chips}}" as="c" hint-placeholder-count="3"><span style="display:flex;gap:5px;align-items:center;padding:2px 9px;border-radius:9px;background:{{c.bg}};font-size:12px;color:{{c.color}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>{{c.text}}</span></sc-for></span>
+<sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{t.photo}}" alt="Task photo" style="width:64px;height:64px;object-fit:cover;border-radius:12px;margin-top:6px"></sc-if>
+</button></div></div></sc-for>
+<sc-if value="{{noTasks}}" hint-placeholder-val="{{false}}"><div style="color:var(--mut);padding:8px 2px">{{noTasksText}}</div></sc-if>
+<sc-if value="{{hasTasks}}" hint-placeholder-val="{{false}}"><div style="color:var(--mut);font-size:12px;padding:2px">Tap a task to see it. Swipe left for more actions.</div></sc-if>
+<label style="display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:10px;font-size:13px;color:var(--mut);cursor:pointer;position:relative;overflow:hidden">Import data<input type="file" accept=".json,application/json" onChange="{{pickData}}" aria-label="Import data file" style="position:absolute;inset:0;opacity:0"></label>
 </div></sc-if>
 
 <sc-if value="{{isCal}}" hint-placeholder-val="{{false}}"><div class="mx-screen">
@@ -99,34 +170,48 @@ body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 <div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--soft)">
 <sc-for list="{{week}}" as="d" hint-placeholder-count="7"><button class="mx-b" onClick="{{d.pick}}" style="width:46px;height:62px;border-radius:16px;text-align:center;background:{{d.bg}};box-shadow:{{d.sh}}"><span style="display:block;font-size:13px;color:var(--mut)">{{d.w}}</span><span style="display:block;margin-top:4px">{{d.n}}</span></button></sc-for>
 </div>
-<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
-<div style="display:flex;gap:10px;margin-top:8px">
-<div style="flex:none;width:48px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:var(--mut)"><sc-for list="{{r.labels}}" as="l" hint-placeholder-count="2"><span style="border-radius:12px;padding:2px 0;text-align:center;background:{{l.bg}};color:{{l.fg}}">{{l.t}}</span></sc-for></div>
-<sc-if value="{{r.isEvent}}" hint-placeholder-val="{{true}}"><button class="mx-b mx-card" onClick="{{r.open}}" style="flex:1;min-width:0;display:flex;gap:12px;padding:12px;min-height:{{r.minH}}px">
-<i style="flex:none;width:4px;border-radius:2px;background:{{r.color}}"></i>
-<span style="flex:1;min-width:0"><span style="display:block">{{r.title}}</span><span style="display:block;color:var(--mut)">{{r.status}}</span>
-<span style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px"><span style="color:{{r.color}}">{{r.type}}</span><span style="display:flex;gap:6px;align-items:center;color:var(--mut)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{r.time}}</span></span>
-<sc-if value="{{r.rem}}" hint-placeholder-val="{{false}}"><span style="display:block;font-size:12px;color:var(--mut)">Reminder: {{r.rem}}</span></sc-if><sc-if value="{{r.hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{r.photo}}" alt="Task photo" style="width:64px;height:64px;object-fit:cover;border-radius:12px;margin-top:6px"></sc-if>
-<sc-if value="{{r.sel}}" hint-placeholder-val="{{false}}"><span style="display:block;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--raise);line-height:1.65">{{r.note}}</span></sc-if></span>
-</button></sc-if>
-<sc-if value="{{r.isGap}}" hint-placeholder-val="{{false}}"><button class="mx-b" onClick="{{r.place}}" style="flex:1;min-height:44px;border-radius:16px;border:1.5px dashed var(--soft);padding:0 14px;color:var(--mut);font-size:13px">{{r.gap}}</button></sc-if>
+<sc-if value="{{hasAllDay}}" hint-placeholder-val="{{false}}"><div style="font-size:13px;color:var(--mut);margin:10px 0 6px">No set time</div></sc-if>
+<sc-for list="{{allDay}}" as="t" hint-placeholder-count="0"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{t.acts}}" as="a" hint-placeholder-count="2"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div><button class="mx-b mx-card mx-front" onClick="{{t.edit}}" style="display:flex;gap:12px;width:100%;padding:10px 12px"><i style="flex:none;width:4px;border-radius:2px;background:{{t.color}}"></i><span style="flex:1;text-decoration:{{t.deco}}">{{t.title}}</span></button></div></sc-for>
+<div style="position:relative;height:{{canvas}}px;margin-top:14px">
+<div class="mx-tline" style="height:{{canvas}}px;background:{{line}};filter:blur(6px);opacity:.8" aria-hidden="true"></div>
+<div class="mx-tline" style="height:{{canvas}}px;background:{{line}}" aria-hidden="true"></div>
+<sc-for list="{{hourMarks}}" as="h" hint-placeholder-count="15"><div style="position:absolute;left:0;width:40px;top:{{h.top}}px;font-size:11px;color:var(--mut)">{{h.label}}</div></sc-for>
+<sc-for list="{{zones}}" as="z" hint-placeholder-count="3"><div class="mx-zone" style="top:{{z.top}}px;height:{{z.h}}px;color:{{z.color}}">{{z.name}}</div></sc-for>
+<sc-for list="{{gaps}}" as="r" hint-placeholder-count="2"><button class="mx-b" onClick="{{r.place}}" style="position:absolute;left:78px;right:0;top:{{r.top}}px;height:30px;border-top:1px dashed var(--line);font-size:12px;color:var(--mut)">{{r.gap}}</button></sc-for>
+<sc-for list="{{events}}" as="r" hint-placeholder-count="4"><div class="mx-sw" style="position:absolute;left:76px;right:0;top:{{r.top}}px;height:{{r.h}}px;margin:0"><div class="mx-acts"><sc-for list="{{r.acts}}" as="a" hint-placeholder-count="3"><button class="mx-b mx-act" onClick="{{a.run}}" style="min-width:56px;background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div>
+<div class="mx-card mx-front {{r.cls}}" style="display:flex;align-items:flex-start;height:100%;border-radius:18px;padding:5px 8px 5px 2px;overflow:hidden"><button class="mx-b" onClick="{{r.toggle}}" aria-label="{{r.aria}}" style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:{{r.circle}}"><span style="display:block;width:22px;height:22px;border-radius:50%;border:2px solid {{r.color}};box-sizing:border-box;background:{{r.fill}};box-shadow:0 0 10px {{r.color}}"></span></button><button class="mx-b" onClick="{{r.open}}" style="flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-start;padding-top:5px"><span style="display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:{{r.deco}}">{{r.title}}</span><span style="display:block;font-size:12px;color:var(--mut)">{{r.time}} · {{r.sub}}</span></button></div></div></sc-for>
+<sc-if value="{{hasNow}}" hint-placeholder-val="{{false}}"><div aria-label="Now" style="position:absolute;left:56px;top:{{nowTop}}px;width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:0 0 14px var(--ink)"></div></sc-if>
 </div>
-</sc-for>
 </div></sc-if>
 
 <sc-if value="{{isNotes}}" hint-placeholder-val="{{false}}"><div class="mx-screen">
-<div style="display:flex;align-items:center;justify-content:space-between"><h1 style="margin:0;font-size:24px;font-weight:500">Notes</h1><button class="mx-b" onClick="{{newNote}}" style="height:44px;padding:0 18px;border-radius:22px;background:var(--dark);color:var(--ondark)">New note</button></div>
-<label class="mx-card" style="display:flex;align-items:center;height:48px;border-radius:24px;padding:0 16px;margin:14px 0"><input class="mx-in" aria-label="Search notes" value="{{nq}}" onChange="{{typeNoteSearch}}" placeholder="Search notes..." style="flex:1;min-width:0;height:44px"></label>
-<sc-for list="{{noteList}}" as="n" hint-placeholder-count="4"><button class="mx-b mx-card" onClick="{{n.open}}" style="display:flex;gap:12px;width:100%;padding:14px 14px 14px 12px;margin-bottom:10px">
+<div style="display:flex;align-items:center"><button class="mx-b mx-round" onClick="{{goBack}}" aria-label="Back" style="margin-right:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button><h1 style="margin:0;flex:1;font-size:24px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{notesTitle}}</h1><button class="mx-b" onClick="{{newNote}}" style="height:44px;padding:0 18px;border-radius:22px;background:var(--dark);color:var(--ondark)">New note</button></div>
+<sc-if value="{{atRoot}}" hint-placeholder-val="{{true}}"><div>
+<label class="mx-card" style="display:flex;align-items:center;height:48px;border-radius:24px;padding:0 16px;margin:14px 0 10px"><input class="mx-in" aria-label="Search notes" value="{{nq}}" onChange="{{typeNoteSearch}}" placeholder="Search notes..." style="flex:1;min-width:0;height:44px"></label>
+<div style="display:flex;gap:4px;padding:4px;border-radius:24px;background:var(--raise);margin-bottom:14px"><sc-for list="{{views}}" as="v" hint-placeholder-count="3"><button class="mx-b" onClick="{{v.pick}}" style="flex:1;height:38px;border-radius:19px;text-align:center;background:{{v.bg}};color:{{v.fg}}">{{v.label}}</button></sc-for></div>
+</div></sc-if>
+<sc-if value="{{inFolder}}" hint-placeholder-val="{{false}}"><div style="display:flex;justify-content:flex-end;min-height:44px;margin-top:6px"><sc-if value="{{customFolder}}" hint-placeholder-val="{{false}}"><button class="mx-b" onClick="{{removeFolder}}" style="min-height:44px;color:var(--tred)">Delete folder</button></sc-if></div></sc-if>
+<sc-if value="{{showList}}" hint-placeholder-val="{{true}}"><div>
+<sc-for list="{{noteList}}" as="n" hint-placeholder-count="4"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{n.acts}}" as="a" hint-placeholder-count="2"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div><button class="mx-b mx-card mx-front" onClick="{{n.open}}" style="display:flex;gap:12px;width:100%;padding:14px 14px 14px 12px">
 <i style="flex:none;width:4px;border-radius:2px;background:{{n.color}}"></i>
 <span style="flex:1;min-width:0"><span style="display:block;font-size:16px">{{n.title}}</span><span style="display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{n.preview}}</span>
 <span style="display:flex;justify-content:space-between;font-size:13px;margin-top:8px"><span style="color:{{n.color}}">{{n.type}}</span><span style="color:var(--mut)">{{n.links}}</span></span></span>
-</button></sc-for>
-<sc-if value="{{noNotes}}" hint-placeholder-val="{{false}}"><div style="color:var(--mut)">No notes match. Try another word, or make a new note.</div></sc-if>
+</button></div></sc-for>
+</div></sc-if>
+<sc-if value="{{showFolders}}" hint-placeholder-val="{{false}}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;padding-top:8px">
+<sc-for list="{{folderCards}}" as="f" hint-placeholder-count="4"><button class="mx-b" onClick="{{f.open}}" aria-label="{{f.aria}}" style="text-align:center">
+<span class="mx-folder"><span class="mx-fback"></span><sc-for list="{{f.papers}}" as="p" hint-placeholder-count="3"><span class="mx-paper" style="left:{{p.left}};transform:rotate({{p.turn}})">{{p.text}}</span></sc-for><span class="mx-ffront"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute;left:14px;bottom:14px"><path d="{{f.icon}}"></path></svg></span></span>
+<span style="display:block;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{f.name}}</span><span style="display:inline-block;padding:0 10px;border-radius:10px;background:var(--raise);font-size:12px;color:var(--mut)">{{f.count}}</span></button></sc-for>
+<button class="mx-b" onClick="{{newFolder}}" style="height:124px;border-radius:20px;border:1.5px dashed var(--mut);text-align:center;color:var(--mut);align-self:start">+ New folder</button>
+</div></sc-if>
+<sc-if value="{{showGallery}}" hint-placeholder-val="{{false}}"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<sc-for list="{{gallery}}" as="n" hint-placeholder-count="4"><button class="mx-b" onClick="{{n.open}}" style="text-align:center"><span class="mx-card" style="display:block;height:150px;border-radius:18px;padding:10px 12px;overflow:hidden;text-align:left;font-size:10px;line-height:1.55;color:var(--mut)"><sc-if value="{{n.image}}" hint-placeholder-val="{{false}}"><img src="{{n.image}}" alt="" style="width:100%;height:64px;object-fit:cover;border-radius:10px;margin-bottom:6px"></sc-if><sc-for list="{{n.lines}}" as="x" hint-placeholder-count="5"><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:{{x.fw}};color:{{x.fg}}">{{x.text}}</span></sc-for></span><span style="display:block;margin-top:6px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{n.title}}</span></button></sc-for>
+</div></sc-if>
+<sc-if value="{{noNotes}}" hint-placeholder-val="{{false}}"><div style="color:var(--mut);padding-top:8px">{{noNotesText}}</div></sc-if>
 </div></sc-if>
 
 <sc-if value="{{isNote}}" hint-placeholder-val="{{false}}"><div class="mx-screen">
-<div style="display:flex;justify-content:space-between;align-items:center"><button class="mx-b" onClick="{{goNotes}}" aria-label="Back to notes" style="display:flex;align-items:center;gap:4px;min-height:44px;color:var(--orange)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>Notes</button><button class="mx-b" onClick="{{note.openMenu}}" aria-label="Insert block" style="min-width:44px;min-height:44px;text-align:center;color:var(--orange);font-size:20px">/</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><button class="mx-b" onClick="{{goBack}}" aria-label="Back" style="display:flex;align-items:center;gap:4px;min-height:44px;color:var(--ink)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6"></path></svg>Back</button><button class="mx-b" onClick="{{note.openMenu}}" aria-label="Insert block" style="min-width:44px;min-height:44px;text-align:center;color:var(--ink);font-size:20px;margin-left:auto">/</button><button class="mx-b" onClick="{{note.remove}}" style="min-height:44px;padding-left:12px;color:var(--tred)">Delete</button></div>
 <div style="text-align:center;font-size:12px;color:var(--mut)">{{stamp}}</div>
 <textarea class="mx-doc" data-b="title" rows="1" aria-label="Note title" value="{{note.title}}" onChange="{{note.rename}}" onKeyDown="{{note.titleKey}}" placeholder="Title" style="font-size:28px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-top:10px"></textarea>
 <sc-if value="{{note.hasTask}}" hint-placeholder-val="{{true}}"><button class="mx-b" onClick="{{note.task.toggle}}" aria-label="{{note.task.aria}}" style="display:flex;gap:8px;align-items:center;min-height:40px;font-size:13px;color:var(--mut)"><span style="width:16px;height:16px;border-radius:50%;border:2px solid {{note.task.color}};box-sizing:border-box;background:{{note.task.box}}"></span>{{note.task.title}}</button></sc-if>
@@ -158,52 +243,63 @@ body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 </div></sc-if>
 
 <sc-if value="{{isProjects}}" hint-placeholder-val="{{false}}"><div class="mx-screen">
-<h1 style="margin:0 0 14px;font-size:24px;font-weight:500">Projects</h1>
-<sc-for list="{{projects}}" as="p" hint-placeholder-count="3"><button class="mx-b mx-card" onClick="{{p.open}}" style="display:flex;gap:12px;width:100%;padding:14px 14px 14px 12px;margin-bottom:10px">
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><button class="mx-b mx-round" onClick="{{goBack}}" aria-label="Back" style="margin-right:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button><h1 style="margin:0;flex:1;font-size:24px;font-weight:600">Projects</h1><button class="mx-b" onClick="{{newProject}}" style="height:44px;padding:0 18px;border-radius:22px;background:var(--dark);color:var(--ondark)">New project</button></div>
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="3"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{p.acts}}" as="a" hint-placeholder-count="2"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div><button class="mx-b mx-card mx-front" onClick="{{p.open}}" style="display:flex;gap:12px;width:100%;padding:14px 14px 14px 12px">
 <i style="flex:none;width:4px;border-radius:2px;background:{{p.color}}"></i>
-<span style="flex:1"><span style="display:block;font-size:16px">{{p.name}}</span><span style="display:block;color:var(--mut);font-size:13px">{{p.why}}</span>
+<span style="flex:1;min-width:0"><span style="display:block;font-size:16px">{{p.name}}</span><span style="display:block;color:var(--mut);font-size:13px">{{p.why}}</span>
 <span style="display:flex;justify-content:space-between;font-size:13px;margin-top:8px"><span style="color:{{p.color}}">{{p.type}}</span><span style="color:var(--mut)">{{p.count}} tasks done</span></span>
 <span style="display:block;height:4px;border-radius:2px;background:var(--soft);margin-top:6px"><span class="mx-fill" style="display:block;width:{{p.pct}}%;height:4px;border-radius:2px;background:var(--dark)"></span></span></span>
-</button></sc-for>
+</button></div></sc-for>
+<sc-if value="{{noProjects}}" hint-placeholder-val="{{false}}"><div style="color:var(--mut)">No projects yet. Press New project to make one.</div></sc-if>
 </div></sc-if>
 
 <sc-if value="{{isProject}}" hint-placeholder-val="{{false}}"><div class="mx-screen">
-<div style="display:flex;align-items:center;gap:12px"><button class="mx-b mx-round" onClick="{{goProjects}}" aria-label="Back to projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button><h1 style="margin:0;font-size:19px;font-weight:500">{{cur.name}}</h1></div>
+<div style="display:flex;align-items:center;gap:10px"><button class="mx-b mx-round" onClick="{{goProjects}}" aria-label="Back to projects"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button><h1 style="margin:0;flex:1;font-size:19px;font-weight:500">{{cur.name}}</h1><button class="mx-b" onClick="{{cur.edit}}" style="min-height:44px;color:var(--mut)">Edit</button><button class="mx-b" onClick="{{cur.remove}}" style="min-height:44px;color:var(--tred)">Delete</button></div>
 <div class="mx-card" style="padding:14px 16px;margin:16px 0"><div style="color:var(--mut)">{{cur.why}}</div><div style="display:flex;align-items:center;gap:8px;margin-top:12px"><span style="flex:1;height:6px;border-radius:3px;background:var(--soft)"><span class="mx-fill" style="display:block;width:{{cur.pct}}%;height:6px;border-radius:3px;background:var(--dark)"></span></span><span>{{cur.pct}}%</span></div></div>
 <h2 style="margin:0 0 8px;font-size:18px;font-weight:500">Tasks in this project</h2>
-<sc-for list="{{cur.items}}" as="t" hint-placeholder-count="3"><button class="mx-b mx-card" onClick="{{t.toggle}}" aria-label="{{t.aria}}" style="display:flex;gap:12px;align-items:stretch;width:100%;padding:12px 14px 12px 12px;margin-bottom:8px">
-<i style="flex:none;width:4px;border-radius:2px;background:{{cur.color}}"></i><span style="flex:1"><span style="display:block">{{t.title}}</span><span style="display:block;color:var(--mut);font-size:13px">{{t.status}} · {{t.meta}}</span><sc-if value="{{t.rem}}" hint-placeholder-val="{{false}}"><span style="display:block;font-size:12px;color:var(--mut)">Reminder: {{t.rem}}</span></sc-if><sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{t.photo}}" alt="Task photo" style="width:64px;height:64px;object-fit:cover;border-radius:12px;margin-top:6px"></sc-if></span>
-<span style="flex:none;align-self:center;width:22px;height:22px;border-radius:50%;border:2px solid {{t.ring}};box-sizing:border-box;background:{{t.box}}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--ondark)" stroke-width="3" aria-hidden="true" style="display:block;opacity:{{t.tick}}"><path d="m6 12 4 4 8-8"></path></svg></span>
-</button></sc-for>
+<sc-for list="{{cur.groups}}" as="g" hint-placeholder-count="1"><sc-if value="{{g.named}}" hint-placeholder-val="{{false}}"><h3 style="margin:14px 0 8px;font-size:14px;font-weight:600;color:var(--mut)">{{g.name}}</h3></sc-if><sc-for list="{{g.items}}" as="t" hint-placeholder-count="3"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{t.acts}}" as="a" hint-placeholder-count="3"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div>
+<div class="mx-card mx-front {{t.cls}}" style="display:flex;align-items:flex-start;padding:6px 10px 10px 4px">
+<button class="mx-b" onClick="{{t.toggle}}" aria-label="{{t.aria}}" style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><span style="display:flex;width:22px;height:22px;border-radius:50%;border:2px solid {{t.ring}};box-sizing:border-box;background:{{t.box}}"></span></button>
+<button class="mx-b" onClick="{{t.show}}" style="flex:1;min-width:0;padding-top:10px">
+<span style="display:block;font-size:15px;text-decoration:{{t.deco}};overflow-wrap:anywhere">{{t.title}} <span style="display:inline-block;margin-left:4px;font-size:12px;color:var(--mut);white-space:nowrap">{{t.durText}}</span></span>
+<sc-if value="{{t.desc}}" hint-placeholder-val="{{false}}"><span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--mut);overflow-wrap:anywhere">{{t.desc}}</span></sc-if>
+<span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><sc-for list="{{t.chips}}" as="c" hint-placeholder-count="3"><span style="display:flex;gap:5px;align-items:center;padding:2px 9px;border-radius:9px;background:{{c.bg}};font-size:12px;color:{{c.color}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>{{c.text}}</span></sc-for></span>
+<sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{t.photo}}" alt="Task photo" style="width:64px;height:64px;object-fit:cover;border-radius:12px;margin-top:6px"></sc-if>
+</button></div></div></sc-for></sc-for>
 <button class="mx-b" onClick="{{openQuick}}" style="width:100%;text-align:center;min-height:48px;border-radius:22px;border:1.5px dashed var(--mut)">+ Add task to project</button>
 <h2 style="margin:18px 0 8px;font-size:18px;font-weight:500">Notes</h2>
-<sc-for list="{{curNotes}}" as="n" hint-placeholder-count="1"><button class="mx-b mx-card" onClick="{{n.open}}" style="display:block;width:100%;padding:12px 16px;margin-bottom:8px"><span style="display:block">{{n.title}}</span><span style="display:block;color:var(--mut);font-size:13px">{{n.preview}}</span></button></sc-for>
+<sc-for list="{{curNotes}}" as="n" hint-placeholder-count="1"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{n.acts}}" as="a" hint-placeholder-count="2"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div><button class="mx-b mx-card mx-front" onClick="{{n.open}}" style="display:block;width:100%;padding:12px 16px"><span style="display:block">{{n.title}}</span><span style="display:block;color:var(--mut);font-size:13px">{{n.preview}}</span></button></div></sc-for>
+<button class="mx-b" onClick="{{newProjectNote}}" style="width:100%;text-align:center;min-height:48px;border-radius:22px;border:1.5px dashed var(--mut)">+ New note in project</button>
 </div></sc-if>
 
 <sc-if value="{{isHabits}}" hint-placeholder-val="{{false}}"><div class="mx-screen">
-<h1 style="margin:0;font-size:24px;font-weight:500">Habits</h1><div style="color:var(--mut);margin-bottom:12px">Darker means closer to that day’s goal</div>
-<sc-for list="{{habits}}" as="hb" hint-placeholder-count="5"><button class="mx-b mx-card" onClick="{{hb.open}}" style="display:block;width:100%;padding:12px 16px;margin-bottom:10px">
-<span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span>{{hb.name}}</span><span style="font-size:13px;color:var(--mut)"><span style="font-size:17px;font-weight:600;color:var(--ink)">{{hb.today}}</span> / {{hb.goal}}</span></span>
-<span style="display:grid;grid-template-rows:repeat(7,8px);grid-auto-flow:column;grid-auto-columns:8px;gap:2px;margin-top:8px;justify-content:space-between"><sc-for list="{{hb.cells}}" as="c" hint-placeholder-count="182"><i class="mx-cell" style="border-radius:2px;background:{{c.bg}}"></i></sc-for></span>
-</button></sc-for>
+<div style="display:flex;align-items:center;justify-content:space-between"><button class="mx-b mx-round" onClick="{{goBack}}" aria-label="Back" style="margin-right:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button><h1 style="margin:0;flex:1;font-size:24px;font-weight:600">Habits</h1><button class="mx-b" onClick="{{newHabit}}" style="height:44px;padding:0 18px;border-radius:22px;background:var(--dark);color:var(--ondark)">New habit</button></div>
+<div style="color:var(--mut);margin:4px 0 12px">Stronger color means closer to that day’s goal</div>
+<sc-for list="{{habits}}" as="hb" hint-placeholder-count="4"><div class="mx-sw"><div class="mx-acts"><sc-for list="{{hb.acts}}" as="a" hint-placeholder-count="2"><button class="mx-b mx-act" onClick="{{a.run}}" style="background:{{a.bg}};color:{{a.fg}}">{{a.label}}</button></sc-for></div><button class="mx-b mx-card mx-front" onClick="{{hb.open}}" style="display:block;width:100%;padding:12px 16px">
+<span style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="display:flex;gap:8px;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:{{hb.color}}"></i>{{hb.name}}</span><span style="font-size:13px;color:var(--mut)"><span style="font-size:17px;font-weight:600;color:var(--ink)">{{hb.today}}</span> / {{hb.goal}}</span></span>
+<span style="display:grid;grid-template-rows:repeat(7,8px);grid-auto-flow:column;grid-auto-columns:8px;gap:2px;margin-top:8px;justify-content:space-between"><sc-for list="{{hb.cells}}" as="c" hint-placeholder-count="182"><i class="mx-cell mx-wave" style="border-radius:2px;background:{{c.bg}};animation-delay:{{c.wait}}"></i></sc-for></span>
+</button></div></sc-for>
+<sc-if value="{{noHabits}}" hint-placeholder-val="{{false}}"><div style="color:var(--mut)">No habits yet. Press New habit and pick a color.</div></sc-if>
 </div></sc-if>
 
 <sc-if value="{{isHabit}}" hint-placeholder-val="{{false}}"><div class="mx-screen">
-<div style="display:flex;align-items:center;gap:12px"><button class="mx-b mx-round" onClick="{{goHabits}}" aria-label="Back to habits"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button><h1 style="margin:0;font-size:20px;font-weight:500">{{d.name}}</h1></div>
+<div style="display:flex;align-items:center;gap:10px"><button class="mx-b mx-round" onClick="{{goHabits}}" aria-label="Back to habits"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg></button><h1 style="margin:0;flex:1;font-size:20px;font-weight:500">{{d.name}}</h1><button class="mx-b" onClick="{{d.edit}}" style="min-height:44px;color:var(--mut)">Edit</button><button class="mx-b" onClick="{{d.remove}}" style="min-height:44px;color:var(--tred)">Delete</button></div>
 <div class="mx-card" style="padding:14px 16px;margin-top:16px">
 <div style="color:var(--mut)">Today</div><div><span style="font-size:36px;font-weight:600;letter-spacing:-.02em">{{d.today}}</span> <span style="color:var(--mut)">/ {{d.goal}} · {{d.pct}}%</span></div>
 <div style="display:flex;gap:8px;margin-top:8px"><button class="mx-b" onClick="{{d.sub}}" style="min-width:76px;height:46px;border-radius:23px;background:var(--soft);text-align:center">{{d.subLabel}}</button><button class="mx-b" onClick="{{d.add}}" style="flex:1;height:46px;border-radius:23px;background:var(--dark);color:var(--ondark);text-align:center">{{d.addLabel}}</button></div>
 </div>
 <div class="mx-card" style="padding:14px 16px;margin-top:10px">
 <div>Last 15 weeks</div>
-<div style="display:grid;grid-template-rows:repeat(7,18px);grid-auto-flow:column;grid-auto-columns:18px;gap:3px;margin-top:8px;justify-content:center"><sc-for list="{{d.cells}}" as="c" hint-placeholder-count="105"><button class="mx-b mx-cell" onClick="{{c.pick}}" aria-label="{{c.tip}}" style="border-radius:4px;background:{{c.bg}};box-shadow:{{c.ring}}"></button></sc-for></div>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--mut)"><span>{{d.tip}}</span><span style="display:flex;gap:3px;align-items:center">Less <i style="width:10px;height:10px;border-radius:2px;background:var(--g0)"></i><i style="width:10px;height:10px;border-radius:2px;background:var(--g1)"></i><i style="width:10px;height:10px;border-radius:2px;background:var(--g2)"></i><i style="width:10px;height:10px;border-radius:2px;background:var(--g3)"></i><i style="width:10px;height:10px;border-radius:2px;background:var(--g4)"></i> Goal</span></div>
+<div style="display:grid;grid-template-rows:repeat(7,18px);grid-auto-flow:column;grid-auto-columns:18px;gap:3px;margin-top:8px;justify-content:center"><sc-for list="{{d.cells}}" as="c" hint-placeholder-count="105"><button class="mx-b mx-cell mx-wave" onClick="{{c.pick}}" aria-label="{{c.tip}}" style="animation-delay:{{c.wait}};border-radius:4px;background:{{c.bg}};box-shadow:{{c.ring}}"></button></sc-for></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--mut)"><span>{{d.tip}}</span><span style="display:flex;gap:3px;align-items:center">Less <sc-for list="{{d.legend}}" as="g" hint-placeholder-count="5"><i style="width:10px;height:10px;border-radius:2px;background:{{g.bg}}"></i></sc-for> Goal</span></div>
+<div style="font-size:13px;color:var(--mut);margin-top:12px">Color</div>
+<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px"><sc-for list="{{d.colors}}" as="c" hint-placeholder-count="8"><button class="mx-b" onClick="{{c.pick}}" aria-label="{{c.name}}" style="width:34px;height:34px;border-radius:50%;background:{{c.bg}};box-shadow:{{c.ring}}"></button></sc-for></div>
 </div>
 <div class="mx-card" style="padding:4px 16px;margin-top:10px">
 <sc-for list="{{d.stats}}" as="s" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;align-items:center;min-height:42px"><span style="color:var(--mut)">{{s.label}}</span><span style="font-size:16px;font-weight:600">{{s.value}}</span></div></sc-for>
 </div>
 <div class="mx-card" style="padding:14px 16px;margin-top:10px">This week<div><span style="font-size:22px;font-weight:600">{{d.week}}</span> <span style="color:var(--mut)">/ {{d.weekGoal}}</span></div>
-<div style="height:6px;border-radius:3px;background:var(--soft);margin-top:6px"><div class="mx-fill" style="width:{{d.weekPct}}%;height:6px;border-radius:3px;background:var(--g3)"></div></div>
+<div style="height:6px;border-radius:3px;background:var(--soft);margin-top:6px"><div class="mx-fill" style="width:{{d.weekPct}}%;height:6px;border-radius:3px;background:{{d.color}}"></div></div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:13px;color:var(--mut)">Daily goal {{d.goal}}</span><span style="display:flex;gap:6px"><button class="mx-b" onClick="{{d.goalDown}}" aria-label="Lower goal" style="width:44px;height:44px;border-radius:50%;background:var(--soft);text-align:center">−</button><button class="mx-b" onClick="{{d.goalUp}}" aria-label="Raise goal" style="width:44px;height:44px;border-radius:50%;background:var(--soft);text-align:center">+</button></span></div>
 </div>
 <div class="mx-card" style="padding:14px 16px;margin-top:10px">Reminders for {{d.name}}
@@ -213,35 +309,88 @@ body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 </div></sc-if>
 </div>
 
-<sc-if value="{{showNav}}" hint-placeholder-val="{{true}}"><div style="position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--bg) 78%);pointer-events:none"></div>
-<div class="mx-bar" style="position:absolute;left:0;right:0;bottom:18px;display:flex;gap:10px;justify-content:center;align-items:center">
-<nav style="display:flex;gap:4px;padding:5px;border-radius:34px;background:var(--card);border:1.5px solid var(--edge);box-shadow:var(--sh)">
-<sc-for list="{{nav}}" as="n" hint-placeholder-count="4"><button class="mx-b" onClick="{{n.go}}" aria-label="{{n.label}}" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:{{n.bg}};color:{{n.fg}};box-shadow:{{n.sh}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="{{n.fill}}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg></button></sc-for>
-</nav>
-<button class="mx-b" onClick="{{openQuick}}" aria-label="Add task" style="width:58px;height:58px;border-radius:50%;background:var(--dark);color:var(--ondark);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<sc-if value="{{showNav}}" hint-placeholder-val="{{true}}"><div class="mx-fade" style="position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none"></div>
+<sc-if value="{{hasRadial}}" hint-placeholder-val="{{false}}"><button class="mx-b mx-scrim" onClick="{{closeRadial}}" aria-label="Close menu" style="position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.55)"></button></sc-if>
+<div class="{{radClass}} mx-tiles">
+<sc-for list="{{radial}}" as="n" hint-placeholder-count="5"><button class="mx-b mx-radial mx-card" data-r="{{n.id}}" tabIndex="{{n.tab}}" onClick="{{n.go}}" aria-label="{{n.label}}" style="grid-column:{{n.span}};height:{{n.h}};border-radius:20px;background:{{n.bg}};color:var(--ink);display:flex;flex-direction:{{n.dir}};align-items:{{n.align}};justify-content:{{n.justify}};gap:8px;padding:12px 14px;font-size:14px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>{{n.label}}</button></sc-for>
+</div>
+<div class="mx-bar" style="position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center">
+<div class="{{radClass}}" style="position:relative;width:64px;height:64px">
+
+<button class="mx-b mx-fab" onClick="{{openSearch}}" aria-label="Tap to search and add. Hold for the menu." style="position:absolute;left:calc(50% - 32px);bottom:0;width:64px;height:64px;border-radius:50%;background:var(--dark);color:var(--ondark);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
 </div>
 </sc-if>
 
-<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div class="mx-toast" role="status" style="position:absolute;left:16px;right:16px;bottom:92px;padding:12px 16px;border-radius:18px;background:var(--dark);color:var(--ondark);font-size:13px;box-shadow:var(--sh)">{{toast}}</div></sc-if>
+<sc-if value="{{search}}" hint-placeholder-val="{{false}}"><button class="mx-b mx-scrim" onClick="{{closeSearch}}" aria-label="Close search" style="position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(10,8,5,.5)"></button></sc-if>
+<div class="mx-card mx-qs" style="position:absolute;left:10px;right:10px;top:14px;max-height:62%;display:flex;flex-direction:column;border-radius:24px;padding:10px;opacity:{{searchOpacity}};pointer-events:{{searchEvents}}">
+<div style="position:relative;border-radius:16px;background:var(--raise)"><div class="mx-hl" aria-hidden="true" style="height:46px;line-height:46px;font-size:16px;padding:0 14px"><sc-for list="{{searchParts}}" as="g" hint-placeholder-count="0"><span class="{{g.cls}}">{{g.t}}</span></sc-for></div><input class="mx-in" tabIndex="{{searchTab}}" aria-label="Quick search or add" value="{{sq}}" onChange="{{typeSq}}" onKeyDown="{{sqKey}}" placeholder="Search or add a task, note..." style="width:100%;box-sizing:border-box;position:relative;height:46px;padding:0 14px;border-radius:16px;background:transparent;font-size:16px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><sc-for list="{{searchLabels}}" as="l" hint-placeholder-count="0"><span class="mx-pop" style="padding:2px 10px;border-radius:10px;background:rgb(56,130,222);color:#fff;font-size:12px;font-weight:600">{{l.text}}</span></sc-for></div>
+<div style="overflow-y:auto;scrollbar-width:none;margin-top:6px"><sc-for list="{{results}}" as="r" hint-placeholder-count="0"><button class="mx-b" onClick="{{r.run}}" style="display:flex;gap:10px;align-items:center;width:100%;min-height:48px;padding:4px 8px;border-radius:14px"><i style="flex:none;width:8px;height:8px;border-radius:50%;background:{{r.color}}"></i><span style="flex:1;min-width:0"><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.label}}</span><span style="display:block;font-size:12px;color:var(--mut)">{{r.sub}}</span></span></button></sc-for></div>
+</div>
+
+<sc-if value="{{moving}}" hint-placeholder-val="{{false}}">
+<button class="mx-b mx-scrim" onClick="{{closeMove}}" aria-label="Cancel" style="position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.5)"></button>
+<div class="mx-card mx-sheet" style="position:absolute;left:8px;right:8px;bottom:8px;max-height:70%;overflow-y:auto;border-radius:30px 30px 42px 42px;padding:16px"><div style="font-size:18px;font-weight:500;margin-bottom:6px">Move to folder</div><sc-for list="{{moveTargets}}" as="m" hint-placeholder-count="3"><button class="mx-b" onClick="{{m.pick}}" style="display:block;width:100%;min-height:48px;padding:0 12px;border-radius:14px;background:{{m.bg}}">{{m.name}}</button></sc-for></div>
+</sc-if>
+
+<sc-if value="{{hasPop}}" hint-placeholder-val="{{false}}">
+<button class="mx-b mx-scrim" onClick="{{pop.close}}" aria-label="Close task" style="position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(10,8,5,.5)"></button>
+<div class="mx-card mx-pop mx-dialog" role="dialog" aria-label="Task" style="position:absolute;left:16px;right:16px;top:110px;max-height:calc(100% - 200px);overflow-y:auto;scrollbar-width:none;padding:14px">
+<div style="display:flex;gap:6px;align-items:flex-start"><button class="mx-b" onClick="{{pop.toggle}}" aria-label="{{pop.aria}}" style="flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:{{pop.circle}}"><span style="display:block;width:22px;height:22px;border-radius:50%;border:2px solid {{pop.ring}};box-sizing:border-box;background:{{pop.box}}"></span></button><h2 style="flex:1;margin:9px 0 0;font-size:18px;font-weight:600;overflow-wrap:anywhere;text-decoration:{{pop.deco}}">{{pop.title}} <span style="display:inline-block;margin-left:4px;font-size:13px;font-weight:400;color:var(--mut);white-space:nowrap">{{pop.durText}}</span></h2><button class="mx-b mx-round" onClick="{{pop.close}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px"><sc-for list="{{pop.top}}" as="c" hint-placeholder-count="3"><span style="display:flex;gap:5px;align-items:center;padding:3px 10px;border-radius:9px;background:{{c.bg}};font-size:12px;color:{{c.color}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>{{c.text}}</span></sc-for></div>
+<sc-if value="{{pop.desc}}" hint-placeholder-val="{{false}}"><div style="margin-top:12px;color:var(--mut);overflow-wrap:anywhere;white-space:pre-line;line-height:1.6">{{pop.desc}}</div></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px"><sc-for list="{{pop.when}}" as="c" hint-placeholder-count="3"><span style="display:flex;gap:5px;align-items:center;padding:3px 10px;border-radius:9px;background:{{c.bg}};font-size:12px;color:{{c.color}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>{{c.text}}</span></sc-for></div>
+<sc-if value="{{pop.hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{pop.photo}}" alt="Task photo" style="width:100%;border-radius:14px;margin-top:10px"></sc-if>
+<sc-if value="{{pop.hasNote}}" hint-placeholder-val="{{false}}"><button class="mx-b" onClick="{{pop.openNote}}" aria-label="Open linked note" style="display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--raise)"><span style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px"><span style="font-weight:600">{{pop.noteTitle}}</span><span style="font-size:12px;color:var(--mut)">Open note ›</span></span><sc-for list="{{pop.noteLines}}" as="x" hint-placeholder-count="5"><span style="display:block;font-size:13px;font-weight:{{x.fw}};color:{{x.fg}};margin-top:{{x.gapTop}}">{{x.text}}</span></sc-for></button></sc-if>
+<div style="display:flex;gap:8px;margin-top:14px"><button class="mx-b" onClick="{{pop.edit}}" style="flex:1;height:46px;border-radius:23px;background:var(--soft);text-align:center">Edit</button><sc-if value="{{pop.later}}" hint-placeholder-val="{{false}}"><button class="mx-b" onClick="{{pop.skip}}" style="flex:1;height:46px;border-radius:23px;background:var(--soft);text-align:center">Skip this day</button></sc-if></div>
+<button class="mx-b" onClick="{{pop.remove}}" style="width:100%;height:46px;margin-top:8px;border-radius:23px;background:#c8362d;color:#fff;text-align:center">{{pop.deleteLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div class="mx-toast" role="status" style="position:absolute;left:16px;right:16px;bottom:92px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;min-height:48px;box-sizing:border-box;border-radius:18px;background:var(--dark);color:var(--ondark);font-size:13px;box-shadow:var(--sh)"><span style="flex:1">{{toast}}</span><sc-if value="{{canUndo}}" hint-placeholder-val="{{false}}"><button class="mx-b" onClick="{{undo}}" style="min-height:40px;padding:0 14px;border-radius:14px;background:var(--ondark);color:var(--dark);font-weight:600">Undo</button></sc-if></div></sc-if>
 
 <sc-if value="{{quick}}" hint-placeholder-val="{{false}}">
-<button class="mx-b mx-scrim" onClick="{{closeQuick}}" aria-label="Close add task" style="position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(10,8,5,.38)"></button>
-<div class="mx-card mx-sheet" style="position:absolute;left:8px;right:8px;bottom:8px;max-height:calc(100% - 60px);overflow-y:auto;scrollbar-width:none;border-radius:30px 30px 42px 42px;padding:16px">
-<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:18px;font-weight:500">Add task</span><button class="mx-b mx-round" onClick="{{closeQuick}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
-<input class="mx-in" aria-label="Task name" value="{{qText}}" onChange="{{typeQuick}}" placeholder="Read paper tomorrow 10:00 #study" style="width:100%;box-sizing:border-box;height:44px;margin-top:4px;padding:0;font-size:17px">
-<input class="mx-in" aria-label="Description" value="{{f.desc}}" onChange="{{typeDesc}}" placeholder="Description" style="width:100%;box-sizing:border-box;height:36px;padding:0">
-<sc-if value="{{f.photo}}" hint-placeholder-val="{{false}}"><div class="mx-pop" style="display:flex;align-items:center;gap:10px;margin:6px 0"><img src="{{f.photo}}" alt="Attached photo" style="width:72px;height:72px;object-fit:cover;border-radius:14px"><button class="mx-b" onClick="{{removePhoto}}" style="min-height:44px;color:var(--mut)">Remove photo</button></div></sc-if>
-<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
-<sc-for list="{{tools}}" as="t" hint-placeholder-count="4"><button class="mx-b" onClick="{{t.open}}" style="display:flex;gap:6px;align-items:center;height:40px;padding:0 12px;border-radius:20px;background:{{t.bg}};color:{{t.fg}};font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</button></sc-for>
-<label style="display:flex;gap:6px;align-items:center;height:40px;padding:0 12px;border-radius:20px;background:var(--soft);font-size:13px;cursor:pointer;position:relative;overflow:hidden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l2-2h4l2 2h4v12H4zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg>Photo<input type="file" accept="image/*" onChange="{{pickPhoto}}" aria-label="Attach a photo" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+<button class="mx-b mx-scrim" onClick="{{closeQuick}}" aria-label="Close" style="position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(10,8,5,.38)"></button>
+<div class="mx-card {{sheetClass}}" role="dialog" aria-label="{{sheetTitle}}" style="position:absolute;left:{{sheetSide}};right:{{sheetSide}};top:{{sheetTop}};bottom:{{sheetBottom}};max-height:calc(100% - 60px);overflow-y:auto;scrollbar-width:none;border-radius:{{sheetRadius}};padding:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:18px;font-weight:500">{{sheetTitle}}</span><button class="mx-b mx-round" onClick="{{closeQuick}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div style="position:relative;margin-top:4px"><div class="mx-hl" aria-hidden="true" style="height:44px;line-height:44px;font-size:17px;padding:0"><sc-for list="{{taskParts}}" as="g" hint-placeholder-count="0"><span class="{{g.cls}}">{{g.t}}</span></sc-for></div><input class="mx-in" aria-label="Task name" value="{{qText}}" onChange="{{typeQuick}}" placeholder="Task name, tmr 10:00 #project /section p1" style="width:100%;box-sizing:border-box;position:relative;height:44px;padding:0;font-size:17px"></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{suggestions}}" as="o" hint-placeholder-count="0"><button class="mx-b mx-pop" onClick="{{o.pick}}" style="min-height:40px;padding:0 14px;border-radius:20px;background:var(--dark);color:var(--ondark);font-size:13px">{{o.label}}</button></sc-for></div>
+<div style="display:flex;flex-wrap:{{toolWrap}};gap:6px;margin:8px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="4"><button class="mx-b" onClick="{{t.open}}" style="flex:none;white-space:nowrap;display:flex;gap:6px;align-items:center;height:40px;padding:0 12px;border-radius:20px;background:{{t.bg}};color:{{t.fg}};font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>{{t.label}}</button></sc-for>
+<label style="flex:none;display:flex;gap:6px;align-items:center;height:40px;padding:0 12px;border-radius:20px;background:var(--soft);font-size:13px;cursor:pointer;position:relative;overflow:hidden">Photo<input type="file" accept="image/*" onChange="{{pickPhoto}}" aria-label="Attach a photo" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
 </div>
 <sc-if value="{{hasPanel}}" hint-placeholder-val="{{false}}"><div class="mx-pop" style="margin-top:8px;padding:10px;border-radius:18px;background:var(--raise)">
 <div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{options}}" as="o" hint-placeholder-count="4"><button class="mx-b" onClick="{{o.pick}}" style="min-height:40px;padding:0 14px;border-radius:20px;background:{{o.bg}};color:{{o.fg}};font-size:13px">{{o.label}}</button></sc-for></div>
+<sc-if value="{{isWeekly}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:4px;margin-top:8px"><sc-for list="{{weekdays}}" as="w" hint-placeholder-count="7"><button class="mx-b" onClick="{{w.pick}}" aria-label="{{w.name}}" style="flex:1;height:40px;border-radius:12px;text-align:center;font-size:13px;background:{{w.bg}};color:{{w.fg}}">{{w.label}}</button></sc-for></div></sc-if>
 <sc-if value="{{isDatePanel}}" hint-placeholder-val="{{false}}"><input class="mx-in" type="date" aria-label="Pick a date" value="{{f.iso}}" onChange="{{typeDate}}" style="width:100%;box-sizing:border-box;height:40px;margin-top:8px;border-radius:12px;background:var(--soft);padding:0 12px"></sc-if>
-<sc-if value="{{isTimePanel}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><input class="mx-in" type="time" aria-label="Start time" value="{{f.time}}" onChange="{{typeTime}}" style="flex:1;height:40px;border-radius:12px;background:var(--soft);padding:0 12px"><span style="font-size:13px;color:var(--mut)">Length</span><sc-for list="{{durations}}" as="o" hint-placeholder-count="3"><button class="mx-b" onClick="{{o.pick}}" style="height:40px;padding:0 10px;border-radius:12px;background:{{o.bg}};color:{{o.fg}};font-size:13px">{{o.label}}</button></sc-for></div></sc-if>
+<sc-if value="{{isTimePanel}}" hint-placeholder-val="{{false}}"><input class="mx-in" type="time" aria-label="Start time" value="{{f.time}}" onChange="{{typeTime}}" style="width:100%;box-sizing:border-box;height:40px;margin-top:8px;border-radius:12px;background:var(--soft);padding:0 12px"></sc-if>
 </div></sc-if>
 <div style="min-height:20px;margin-top:6px;font-size:12px;color:var(--mut)">{{hintText}}</div>
-<div style="display:flex;gap:8px;margin-top:6px"><button class="mx-b" onClick="{{voice}}" style="min-width:110px;height:48px;border-radius:24px;background:var(--soft);text-align:center">Speak (demo)</button><button class="mx-b" onClick="{{saveQuick}}" style="flex:1;height:48px;border-radius:24px;background:var(--dark);color:var(--ondark);text-align:center">Add task</button></div>
+<div style="margin-top:8px;padding-top:12px;border-top:1px solid var(--line)"><div style="font-size:13px;color:var(--mut);margin-bottom:6px">Details</div>
+<textarea class="mx-in" aria-label="Description" rows="4" value="{{f.desc}}" onChange="{{typeDesc}}" placeholder="What is this task about?" style="display:block;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:var(--raise);font-size:16px;line-height:1.6;resize:none"></textarea>
+<sc-if value="{{f.photo}}" hint-placeholder-val="{{false}}"><div class="mx-pop" style="display:flex;align-items:center;gap:10px;margin:6px 0"><img src="{{f.photo}}" alt="Attached photo" style="width:72px;height:72px;object-fit:cover;border-radius:14px"><button class="mx-b" onClick="{{removePhoto}}" style="min-height:44px;color:var(--mut)">Remove photo</button></div></sc-if>
+<sc-if value="{{editNote.title}}" hint-placeholder-val="{{false}}"><button class="mx-b" onClick="{{editNote.open}}" style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 14px;border-radius:14px;background:var(--raise)"><span style="display:block;font-weight:600">{{editNote.title}}</span><span style="display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{editNote.preview}}</span></button></sc-if>
+</div>
+<button class="mx-b" onClick="{{saveQuick}}" style="width:100%;height:48px;margin-top:6px;border-radius:24px;background:var(--dark);color:var(--ondark);text-align:center">{{saveLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{false}}">
+<button class="mx-b mx-scrim" onClick="{{closeSheet}}" aria-label="Close" style="position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(10,8,5,.38)"></button>
+<div class="mx-card mx-sheet" style="position:absolute;left:8px;right:8px;bottom:8px;max-height:calc(100% - 60px);overflow-y:auto;scrollbar-width:none;border-radius:30px 30px 42px 42px;padding:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:18px;font-weight:500">{{form.title}}</span><button class="mx-b mx-round" onClick="{{closeSheet}}" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<sc-if value="{{form.hasPresets}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><sc-for list="{{form.presets}}" as="p" hint-placeholder-count="4"><button class="mx-b" onClick="{{p.pick}}" style="min-height:36px;padding:0 12px;border-radius:18px;background:var(--soft);font-size:13px">{{p.label}}</button></sc-for></div></sc-if>
+<input class="mx-in" aria-label="Name" value="{{form.name}}" onChange="{{form.typeName}}" placeholder="{{form.namePh}}" style="width:100%;box-sizing:border-box;height:44px;margin-top:8px;padding:0 14px;border-radius:14px;background:var(--raise);font-size:16px">
+<sc-if value="{{form.isProject}}" hint-placeholder-val="{{false}}"><input class="mx-in" aria-label="Description" value="{{form.why}}" onChange="{{form.typeWhy}}" placeholder="What is it about?" style="width:100%;box-sizing:border-box;height:44px;margin-top:8px;padding:0 14px;border-radius:14px;background:var(--raise)"></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><sc-for list="{{form.chips}}" as="o" hint-placeholder-count="4"><button class="mx-b" onClick="{{o.pick}}" style="min-height:40px;padding:0 14px;border-radius:20px;background:{{o.bg}};color:{{o.fg}};font-size:13px">{{o.label}}</button></sc-for></div>
+<sc-if value="{{form.isHabit}}" hint-placeholder-val="{{false}}"><div>
+<div style="display:flex;gap:8px;margin-top:10px"><label style="flex:1;font-size:12px;color:var(--mut)">Daily goal<input class="mx-in" inputMode="decimal" value="{{form.goal}}" onChange="{{form.typeGoal}}" style="display:block;width:100%;box-sizing:border-box;height:44px;padding:0 12px;border-radius:12px;background:var(--raise);font-size:16px"></label><label style="flex:1;font-size:12px;color:var(--mut)">Each tap adds<input class="mx-in" inputMode="decimal" value="{{form.step}}" onChange="{{form.typeStep}}" style="display:block;width:100%;box-sizing:border-box;height:44px;padding:0 12px;border-radius:12px;background:var(--raise);font-size:16px"></label></div>
+<div style="font-size:12px;color:var(--mut);margin-top:10px">Color</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><sc-for list="{{form.colors}}" as="c" hint-placeholder-count="8"><button class="mx-b" onClick="{{c.pick}}" aria-label="{{c.name}}" style="width:34px;height:34px;border-radius:50%;background:{{c.bg}};box-shadow:{{c.ring}}"></button></sc-for></div>
+</div></sc-if>
+<div style="min-height:20px;margin-top:8px;font-size:12px;color:var(--tred)">{{form.error}}</div>
+<button class="mx-b" onClick="{{form.save}}" style="width:100%;height:48px;border-radius:24px;background:var(--dark);color:var(--ondark);text-align:center">{{form.saveLabel}}</button>
 </div>
 </sc-if>
 </div>
@@ -310,31 +459,17 @@ class DCLogic extends React.Component {
 
 class Component extends DCLogic {
 state = {
-  seed: null, quick: false, qText: '', q: '', all: false, pid: 'ind', hid: 'steps', day: null, ev: 'b', cell: null,
-  logs: {}, goals: {}, rems: {}, placed: {},
-  panel: '', f: { day: null, iso: '', time: '', dur: 1, prio: 4, pid: '', rem: '', desc: '', photo: '' }, toast: '', nid: 'n1', nq: '', menu: null, notes: [
-    { id: 'n1', title: 'New indicator', pid: 'ind', task: 4, blocks: [ { k: 'h2', t: 'Problem' }, { k: 'p', t: 'The old one is hard to read, with too many values on one screen.' }, { k: 'h2', t: 'How to do it' }, { k: 'b', t: 'Split signal and filter' }, { k: 'b', t: 'Compare with [[Last experiment]]' }, { k: 't', t: 'Write the one-page summary', done: false } ] },
-    { id: 'n2', title: 'Stats homework', pid: 'stat', task: 2, blocks: [ { k: 'h2', t: 'Assignment' }, { k: 'p', t: 'Questions 1–5, due at 09:00.' }, { k: 'h2', t: 'Steps' }, { k: 'b', t: 'Recheck the confidence interval formula' }, { k: 'b', t: 'Upload as PDF' } ] },
-    { id: 'n3', title: 'Last experiment', pid: 'ind', task: null, blocks: [ { k: 'p', t: 'Data that [[New indicator]] needs is in the results table.' } ] },
-    { id: 'n4', title: 'Working better', pid: null, task: null, blocks: [ { k: 'p', t: 'Try [[New indicator]] first, then read papers in set blocks.' } ] }
-  ],
-  tasks: [
-    { id: 1, pid: null, g: 'am', title: 'Reply to professor’s email', off: 0, time: '09:00', done: true },
-    { id: 2, pid: 'stat', g: 'do', title: 'Submit stats homework', off: 1, time: '09:00', tail: 'Statistics', done: false },
-    { id: 3, pid: 'ind', g: 'do', title: 'List problems with the old indicator', tail: 'New indicator', done: true },
-    { id: 4, pid: 'ind', g: 'do', title: 'Split signal and filter', off: 3, tail: 'New indicator', done: false },
-    { id: 5, pid: 'ind', g: 'do', title: 'One-page summary of new structure', off: 5, tail: 'New indicator', done: false },
-    { id: 6, pid: 'stat', g: 'do', title: 'Write lab report', off: 3, tail: 'Statistics', done: false },
-    { id: 7, pid: 'side', g: 'want', title: 'Sketch side project idea', tail: 'Side project', done: false },
-    { id: 8, pid: null, g: 'pm', title: 'Plan tomorrow’s top task', off: 0, time: '21:30', done: false }
-  ]
+  quick: false, qText: '', q: '', all: false, pid: null, hid: null, day: null, ev: '', cell: null, editId: null,
+  logs: {}, rems: {}, projects: [], habits: [], tasks: [], notes: [], sheet: null, undo: false, filter: 'all', sortOpen: false, folders: [], folder: null, noteView: 'list', moving: null, radial: false, search: false, sq: '', pop: null, popDay: null,
+  panel: '', f: { day: null, iso: '', time: '', dur: 0, prio: 4, pid: '', sec: '', rem: '', desc: '', photo: '', repeat: '', days: [] }, toast: '', nid: '', nq: '', menu: null
 };
 componentDidMount() {
   if (typeof document !== 'undefined' && document.addEventListener) { this.wake = () => { if (!document.hidden) this.forceUpdate(); }; document.addEventListener('visibilitychange', this.wake); }
-  if (this.props.slash) this.setState({ menu: 'n1-slash', notes: this.state.notes.map((n) => n.id === 'n1' ? { ...n, blocks: n.blocks.concat([{ id: 'n1-slash', k: 'p', t: '/' }]) } : n) });
-  if (this.props.sheet) this.setState({ quick: true, panel: 'rem', qText: 'Read paper tomorrow 10:00', f: { ...this.state.f, rem: '10 min before' } });
+  this.bindSwipe();
+  this.tick = setInterval(() => this.forceUpdate(), 30000);
 }
 componentDidUpdate() {
+  this.bindSwipe();
   if (!this.root) return;
   this.root.querySelectorAll('textarea.mx-doc').forEach((el) => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; });
   const f = this.focusNext;
@@ -346,86 +481,456 @@ componentDidUpdate() {
   const at = f.pos === undefined ? el.value.length : f.pos;
   if (el.setSelectionRange) el.setSelectionRange(at, at);
 }
+// which tile the finger is on; a near miss still counts
+menuPick(x, y, tiles) {
+  let best = null, near = 14;
+  tiles.forEach((t) => {
+    const gap = Math.hypot(Math.max(t.left - x, 0, x - t.right), Math.max(t.top - y, 0, y - t.bottom));
+    if (gap < near) { near = gap; best = t.id; }
+  });
+  return best;
+}
+goBack() { if (this.backPatch) { this.closeRows(); this.setState({ ...this.backPatch }); } }
+// ---- swipe left on a row to show its actions (finger or mouse) ----
+closeRows(except) {
+  if (!this.root) return;
+  this.root.querySelectorAll('.mx-sw.open').forEach((row) => { if (row === except) return; row.classList.remove('open'); const front = row.querySelector('.mx-front'); if (front) front.style.transform = ''; });
+}
+bindSwipe() {
+  const root = this.root;
+  if (!root || !root.addEventListener || this.bound === root) return;
+  this.bound = root;
+  let g = null, dragged = false;
+  let press = null, held = false, edge = null;
+  const hot = (id) => {
+    let name = '';
+    root.querySelectorAll('.mx-radial').forEach((el) => { const on = el.getAttribute('data-r') === id; el.classList.toggle('hot', on); if (on) name = el.getAttribute('data-label'); });
+    const label = root.querySelector('.mx-radlabel');
+    if (label) { label.textContent = name; label.classList.toggle('show', !!name); }
+  };
+  const stopPress = () => { if (press) { clearTimeout(press.timer); press = null; } };
+  root.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('.mx-fab')) e.preventDefault(); });
+  root.addEventListener('pointerdown', (e) => {
+    dragged = false; held = false;
+    if (e.target.closest && e.target.closest('.mx-edge')) {
+      const screen = root.querySelector('.mx-screen');
+      edge = { x: e.clientX, y: e.clientY, t: Date.now(), screen, width: root.offsetWidth || 390 };
+      if (e.target.setPointerCapture) try { e.target.setPointerCapture(e.pointerId); } catch (x) {}
+      return;
+    }
+    const fab = e.target.closest && e.target.closest('.mx-fab');
+    if (fab) {
+      if (fab.setPointerCapture && e.pointerId !== undefined) try { fab.setPointerCapture(e.pointerId); } catch (x) {}
+      const box = fab.getBoundingClientRect();
+      press = { x: e.clientX, y: e.clientY, cx: box.left + box.width / 2, cy: box.top + box.height / 2, pick: null, timer: setTimeout(() => { held = true; this.setState({ radial: true }); }, 380) };
+      return;
+    }
+    const front = e.target.closest && e.target.closest('.mx-front');
+    if (!front || (e.button !== undefined && e.button > 0)) return;
+    const row = front.parentNode, acts = row.querySelector('.mx-acts');
+    g = { front, row, acts, x: e.clientX, y: e.clientY, id: e.pointerId, base: row.classList.contains('open') ? -(acts.offsetWidth + 6) : 0, axis: null, dx: 0 };
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      g.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (g.axis === 'x') { this.closeRows(g.row); g.row.classList.add('drag'); g.front.style.transition = 'none'; if (g.front.setPointerCapture) g.front.setPointerCapture(g.id); }
+    }
+    if (g.axis !== 'x') return;
+    const width = g.acts.offsetWidth + 6;
+    g.dx = dx;
+    g.front.style.transform = 'translateX(' + Math.max(-width - 16, Math.min(0, g.base + dx)) + 'px)';
+  });
+  const end = (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    const { front, row, acts, base, dx, axis } = g;
+    g = null;
+    if (axis !== 'x') return;
+    dragged = true;
+    const width = acts.offsetWidth + 6, open = base === 0 ? dx < -40 : dx < 40;
+    front.style.transition = '';
+    front.style.transform = open ? 'translateX(' + -width + 'px)' : '';
+    row.classList.remove('drag');
+    row.classList.toggle('open', open);
+  };
+  root.addEventListener('pointerup', (e) => {
+    if (edge) {
+      const g_ = edge, dx = e.clientX - g_.x; edge = null;
+      const go_ = dx > g_.width * 0.35 || (dx > 40 && dx / Math.max(1, Date.now() - g_.t) > 0.5);
+      if (g_.screen) { g_.screen.style.transition = go_ ? '' : 'transform .22s ease'; g_.screen.style.transform = ''; }
+      if (go_) this.goBack();
+      return;
+    }
+    if (!press) return;
+    const pick = press.pick;
+    stopPress();
+    if (!held) return;
+    hot(null);
+    const item = pick && root.querySelector('.mx-radial[data-r="' + pick + '"]');
+    if (item) item.click();
+  });
+  root.addEventListener('pointermove', (e) => {
+    if (edge) { const dx = Math.max(0, e.clientX - edge.x); if (edge.screen) { edge.screen.style.transition = 'none'; edge.screen.style.transform = 'translateX(' + dx + 'px)'; } return; }
+    if (!press) return;
+    if (!held) { if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) stopPress(); return; }
+    const pick = this.menuPick(e.clientX, e.clientY, Array.from(root.querySelectorAll('.mx-radial'), (el) => { const r = el.getBoundingClientRect(); return { id: el.getAttribute('data-r'), left: r.left, top: r.top, right: r.right, bottom: r.bottom }; }));
+    if (pick !== press.pick) { press.pick = pick; hot(pick); }
+  });
+  root.addEventListener('pointercancel', () => { stopPress(); hot(null); if (edge && edge.screen) edge.screen.style.transform = ''; edge = null; });
+  root.addEventListener('pointerup', end);
+  root.addEventListener('pointercancel', end);
+  root.addEventListener('click', (e) => {
+    // the click that ends a long press must not also open search
+    if (held && e.target.closest && e.target.closest('.mx-fab')) { held = false; e.stopPropagation(); e.preventDefault(); return; }
+    // a swipe must not also tap the row, and a tap on an open row only closes it
+    const front = e.target.closest && e.target.closest('.mx-front');
+    const open = front && front.parentNode.classList.contains('open');
+    if (!dragged && !open) return;
+    e.stopPropagation(); e.preventDefault();
+    if (!dragged) this.closeRows();
+    dragged = false;
+  }, true);
+}
+// ---- dates ----
 now() { return new Date((typeof window !== 'undefined' && window.__NOW) || Date.now()); }
 num(y, m, d) { return Math.floor(Date.UTC(y, m, d) / 864e5); }
 today() { const n = this.now(); return this.num(n.getFullYear(), n.getMonth(), n.getDate()); }
-seedDay() { if (this.state.seed) return this.state.seed; if (!this.first) this.first = this.today(); return this.first; }
 at(day) { return new Date(day * 864e5); }
 wd(day) { return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][this.at(day).getUTCDay()]; }
 mon(day) { return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][this.at(day).getUTCMonth()]; }
 short(day) { return this.wd(day) + ' ' + this.at(day).getUTCDate() + ' ' + this.mon(day).slice(0, 3); }
 rel(day) { const d = day - this.today(); return d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : d === -1 ? 'Yesterday' : this.short(day); }
 next(weekday) { const t = this.today(); return t + (((weekday - this.at(t).getUTCDay() + 6) % 7) + 1); }
-dayOf(text) { if (/พรุ่งนี้|tomorrow/i.test(text)) return this.today() + 1; if (/next week|สัปดาห์หน้า|อาทิตย์หน้า/i.test(text)) return this.next(1); if (/วันนี้|today/i.test(text)) return this.today(); return null; }
-taskDay(t) { return t.due !== undefined && t.due !== null ? t.due : t.off !== undefined ? this.seedDay() + t.off : null; }
-taskMeta(t) { const d = this.taskDay(t); return [d === null ? '' : this.rel(d) + (t.time ? ' ' + t.time : ''), t.tail || ''].filter(Boolean).join(' · ') || 'No date'; }
-defs() {
-  return [
-    { id: 'steps', name: 'Incline walking', unit: 'steps', goal: 19000, step: 1000, round: 100, seed: 2 },
-    { id: 'water', name: 'Water', unit: 'ml', goal: 2000, step: 250, round: 250, seed: 7 },
-    { id: 'read', name: 'Reading', unit: 'pages', goal: 20, step: 5, round: 1, seed: 11 },
-    { id: 'med', name: 'Meditation', unit: 'min', goal: 10, step: 5, round: 5, seed: 17 },
-    { id: 'study', name: 'Study', unit: 'hr', goal: 1, step: 0.25, round: 0.25, seed: 23 }
-  ];
+iso(day) { return this.at(day).toISOString().slice(0, 10); }
+dateLabel(day) { return this.at(day).getUTCDate() + ' ' + this.mon(day).slice(0, 3); }
+scan(text) {
+  let work = ' ' + text + ' ';
+  const out = { day: null, time: '', repeat: '', days: [], every: 1, dur: 0, rem: '', prio: 0, tag: '', sec: '', raw: {} };
+  // cut a match (without its leading boundary group) out of the working text
+  const take = (re, use) => {
+    const m = work.match(re);
+    if (!m) return false;
+    const lead = m[1] || '', span = m[0].slice(lead.length);
+    if (use(m, span) === false) return false;
+    work = work.slice(0, m.index + lead.length) + ' ' + work.slice(m.index + m[0].length);
+    return true;
+  };
+  const WD = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 }, TH = { 'อาทิตย์': 0, 'จันทร์': 1, 'อังคาร': 2, 'พุธ': 3, 'พฤหัสบดี': 4, 'พฤหัส': 4, 'ศุกร์': 5, 'เสาร์': 6 };
+  const day = '(sun(?:day)?|mon(?:day)?|tue(?:s|sday)?|wed(?:nesday)?|thu(?:rs|rsday)?|fri(?:day)?|sat(?:urday)?)', thai = '(อาทิตย์|จันทร์|อังคาร|พุธ|พฤหัสบดี|พฤหัส|ศุกร์|เสาร์)';
+  const B = '(^|[^A-Za-z])', E = "(?![A-Za-z'’])", num = (d) => WD[d.slice(0, 3).toLowerCase()];
+  const rx = (body) => new RegExp(body, 'i');
+
+  take(/(\s)!(\d{1,2}[:.]\d{2}|\d+\s?(?:minutes|mins|min|hours|hour|h|days|day)(?![A-Za-z])(?:\s+before)?)/i, (m) => {
+    const v = m[2];
+    if (/^\d{1,2}[:.]\d{2}$/.test(v)) out.rem = 'At ' + v.replace('.', ':');
+    else { const n = parseInt(v, 10); out.rem = n + (/d/i.test(v) ? ' day' : /h/i.test(v) ? ' hour' : ' min') + ' before'; }
+    out.raw.rem = '!' + v;
+  });
+
+  const rep = (kind, days, every) => (m, span) => { out.repeat = kind; out.days = days ? days(m) : []; out.every = every || 1; out.raw.repeat = span.trim(); };
+  take(rx(B + 'every\\s+other\\s+' + day + E), rep('weekly', (m) => [num(m[2])], 2))
+  || take(rx(B + 'every\\s+other\\s+week' + E), rep('weekly', null, 2))
+  || take(rx(B + 'every\\s+other\\s+day' + E), rep('daily', null, 2))
+  || take(rx(B + 'every\\s+(\\d+)\\s+days' + E), (m, span) => { out.repeat = 'daily'; out.every = Number(m[2]) || 1; out.raw.repeat = span.trim(); })
+  || take(rx(B + 'every\\s+(\\d+)\\s+weeks' + E), (m, span) => { out.repeat = 'weekly'; out.every = Number(m[2]) || 1; out.raw.repeat = span.trim(); })
+  || take(rx(B + 'every\\s+weekday' + E), rep('weekly', () => [1, 2, 3, 4, 5]))
+  || take(rx(B + 'every\\s+' + day + '((?:\\s*(?:,|and|&)\\s*' + day + ')*)' + E), rep('weekly', (m) => [num(m[2])].concat((m[3] || '').split(/,|and|&/i).map((x) => x.trim()).filter(Boolean).map(num))))
+  || take(rx(B + '(?:every\\s+day|everyday)' + E), rep('daily'))
+  || take(rx(B + 'every\\s+week' + E), rep('weekly'))
+  || take(rx(B + 'every\\s+month' + E), rep('monthly'))
+  // a lone "daily/weekly/monthly" counts only at the end or before another token, so "Monthly report" stays a title
+  || take(rx(B + '(daily|weekly|monthly)(?=\\s*$|\\s+(?:at\\s|\\d|[#/!]|p[1-4](?![A-Za-z0-9])|for\\s|today|tod(?![A-Za-z])|tom|tmr))'), (m) => { out.repeat = m[2].toLowerCase(); out.raw.repeat = m[2]; })
+  || take(new RegExp('()ทุกวัน' + thai), rep('weekly', (m) => [TH[m[2]]]))
+  || take(/()ทุก(?:สัปดาห์|อาทิตย์)/, rep('weekly'))
+  || take(/()ทุกวัน/, rep('daily'))
+  || take(/()ทุกเดือน/, rep('monthly'));
+
+  const duration = (value, unit, span) => { const h = /^(h|ชั่วโมง|ชม)/i.test(unit); out.dur = h ? Number(value) : Number(value) / 60; out.raw.dur = span.trim(); };
+  take(rx(B + 'for\\s+(\\d+(?:\\.\\d+)?)\\s?(minutes|mins|min|hours|hour|hrs|hr|h)' + E), (m, span) => duration(m[2], m[3], span))
+  || take(rx('(\\s)(\\d{1,3})\\s?(minutes|mins|min)' + E), (m, span) => duration(m[2], m[3], span))
+  || take(/()(\d+(?:\.\d+)?)\s?(นาที|ชั่วโมง|ชม\.?)/, (m, span) => duration(m[2], m[3], span));
+
+  take(/(\s)p([1-4])(?=\s)/i, (m) => { out.prio = Number(m[2]); out.raw.prio = 'p' + m[2]; });
+  take(/(\s)#([^\s#\/]+)/, (m) => { out.tag = m[2]; out.raw.tag = '#' + m[2]; });
+  take(/(\s)\/([^\s#\/\d][^\s#\/]*)/, (m) => { out.sec = m[2]; out.raw.sec = '/' + m[2]; });
+
+  const set = (value) => (m, span) => { out.day = value(m); out.raw.day = span.trim(); };
+  const today = this.today(), MON = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' '), month = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)';
+  const onDate = (d, mon) => { const y = this.at(today).getUTCFullYear(), mi = MON.indexOf(mon.slice(0, 3).toLowerCase()), at = this.num(y, mi, d); return at < today ? this.num(y + 1, mi, d) : at; };
+  take(rx(B + 'next\\s+weekend' + E), set(() => this.next(6) + 7))
+  || take(rx(B + 'next\\s+week' + E), set(() => this.next(1)))
+  || take(/()(?:สัปดาห์หน้า|อาทิตย์หน้า)/, set(() => this.next(1)))
+  || take(rx(B + 'weekend' + E), set(() => this.next(6)))
+  || take(rx(B + 'in\\s+(\\d+)\\s+(days?|weeks?)' + E), set((m) => today + Number(m[2]) * (/week/i.test(m[3]) ? 7 : 1)))
+  || take(rx(B + '(\\d{1,2})\\s+' + month + E), set((m) => onDate(Number(m[2]), m[3])))
+  || take(rx(B + month + '\\s+(\\d{1,2})(?![\\d:])'), set((m) => onDate(Number(m[3]), m[2])))
+  || take(rx(B + '(?:today|tod)' + E), set(() => today))
+  || take(rx(B + '(?:tomorrow|tom|tmrw|tmr)' + E), set(() => today + 1))
+  || take(/()วันนี้/, set(() => today))
+  || take(/()(?:พรุ่งนี้|พรุ้งนี้)/, set(() => today + 1))
+  || take(/()มะรืน(?:นี้)?/, set(() => today + 2))
+  || take(rx(B + '(?:next\\s+|on\\s+)?' + day + E), set((m) => this.next(num(m[2]))))
+  || take(new RegExp('()วัน' + thai + '(?:หน้า|นี้)?'), set((m) => this.next(TH[m[2]])));
+
+  const clock = (h, min, span) => { if (h > 23 || min > 59) return false; out.time = String(h).padStart(2, '0') + ':' + String(min).padStart(2, '0'); out.raw.time = span.trim(); };
+  take(rx(B + '(?:(?:at|@)\\s*)?(\\d{1,2})(?:[:.](\\d{2}))?\\s?(am|pm)' + E), (m, span) => clock(Number(m[2]) % 12 + (/pm/i.test(m[4]) ? 12 : 0), Number(m[3] || 0), span))
+  || take(/(^|[^\dA-Za-z])(?:(?:at|@|ตอน)\s*)?(\d{1,2}):(\d{2})(?!\d)/i, (m, span) => clock(Number(m[2]), Number(m[3]), span))
+  || take(/(^|[\s\u0e00-\u0e7f])(?:(?:at|@|ตอน)\s*)?(\d{1,2})\.(\d{2})(?![\d%]|\.\d|\s?(?:บาท|baht|km|kg|กม|โล))/i, (m, span) => clock(Number(m[2]), Number(m[3]), span));
+
+  out.title = work.replace(/\s+/g, ' ').trim();
+  return out;
 }
-series(h) {
-  const n = 182, out = [];
-  for (let i = 0; i < n; i++) {
-    const x = Math.abs(Math.sin(i * 12.9898 + h.seed) * 43758.5453) % 1;
-    const r = x < 0.12 ? 0 : x < 0.3 ? 0.3 : x < 0.48 ? 0.6 : x < 0.6 ? 0.85 : 1 + (x - 0.6) * 0.2;
-    out.push(Math.round(h.goal * r / h.round) * h.round);
+marks(text) {
+  const p = this.scan(text), found = [], low = text;
+  const add = (raw, label) => { if (!raw) return; const at = low.indexOf(raw); if (at >= 0) found.push({ from: at, to: at + raw.length, label }); };
+  add(p.raw.day, p.day !== null ? this.rel(p.day) : '');
+  add(p.raw.time, p.time);
+  add(p.raw.repeat, p.repeat ? this.repeatLabel(p) : '');
+  add(p.raw.dur, p.dur ? this.durationLabel(p.dur) : '');
+  add(p.raw.rem, p.rem ? 'Remind ' + p.rem : '');
+  add(p.raw.prio, p.prio ? 'P' + p.prio : '');
+  const project = this.findProject(p.tag);
+  if (project) add(p.raw.tag, '# ' + project.name);
+  if (p.sec) add(p.raw.sec, '/ ' + p.sec);
+  found.sort((a, b) => a.from - b.from);
+  const parts = [], labels = [];
+  let at = 0;
+  found.forEach((m) => {
+    if (m.from < at) return;
+    if (m.from > at) parts.push({ id: parts.length, t: text.slice(at, m.from), cls: '' });
+    parts.push({ id: parts.length, t: text.slice(m.from, m.to), cls: 'mx-mark' });
+    labels.push({ id: labels.length, text: m.label });
+    at = m.to;
+  });
+  if (at < text.length) parts.push({ id: parts.length, t: text.slice(at), cls: '' });
+  return { parts, labels };
+}
+findProject(tag) {
+  if (!tag) return null;
+  const want = tag.toLowerCase(), type = ({ 'เรียน': 'study', 'งาน': 'work', 'อยากทำ': 'want' })[want] || want, squash = (x) => x.toLowerCase().replace(/\s+/g, '');
+  const list = this.state.projects;
+  return list.find((p) => squash(p.name) === want) || list.find((p) => squash(p.name).startsWith(want)) || list.find((p) => squash(p.name).includes(want)) || list.find((p) => p.type.toLowerCase() === type) || null;
+}
+matchScore(query, text) {
+  const q = query.toLowerCase(), t = String(text).toLowerCase();
+  if (!q) return 1;
+  if (t.startsWith(q)) return 100;
+  if (t.split(/\s+/).some((w) => w.startsWith(q))) return 80;
+  if (t.includes(q)) return 60;
+  let i = 0;
+  for (const ch of t) if (ch === q[i]) i++;
+  return i === q.length ? 30 : 0;
+}
+occurs(t, day) {
+  if (t.due === null || t.due === undefined) return false;
+  if ((t.skip || []).includes(day)) return false;
+  if (t.due === day) return true;
+  if (!t.repeat || t.done || day < t.due) return false;
+  const every = t.every || 1;
+  if (t.repeat === 'daily') return (day - t.due) % every === 0;
+  if (t.repeat === 'weekly') {
+    const week = (d) => d - this.at(d).getUTCDay();
+    return (t.days && t.days.length ? t.days : [this.at(t.due).getUTCDay()]).includes(this.at(day).getUTCDay()) && ((week(day) - week(t.due)) / 7) % every === 0;
   }
-  if (h.id === 'steps') [12000, 14000, 19000, 19500, 19000, 19600, 5900].forEach((v, k) => { out[n - 7 + k] = v; });
-  if (h.id === 'water') { [1000, 2000, 2250, 2000, 2000, 2500, 2000, 2250, 2000, 1250].forEach((v, k) => { out[n - 10 + k] = v; }); }
-  const today = this.today(), shift = Math.max(0, today - this.seedDay()), log = this.state.logs[h.id] || {};
-  return Array.from({ length: n }, (_, i) => { const day = today - (n - 1 - i); return log[day] !== undefined ? log[day] : day <= this.seedDay() ? out[i + shift] || 0 : 0; });
+  return this.at(day).getUTCDate() === this.at(t.due).getUTCDate();
 }
+nextDue(t) { const from = Math.max(t.due ?? this.today(), this.today()); for (let d = from + 1; d <= from + 400; d++) if (this.occurs({ ...t, done: false, skip: t.skip }, d)) return d; return from + 1; }
+repeatLabel(t) {
+  const every = t.every || 1;
+  if (t.repeat === 'daily') return every > 1 ? 'Every ' + every + ' days' : 'Daily';
+  if (t.repeat === 'monthly') return 'Monthly';
+  if (t.repeat !== 'weekly') return '';
+  const days = t.days && t.days.length ? t.days : [this.at(t.due ?? this.today()).getUTCDay()];
+  return (every > 1 ? 'Every ' + every + ' weeks on ' : 'Weekly on ') + [1, 2, 3, 4, 5, 6, 0].filter((d) => days.includes(d)).map((d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]).join(', ');
+}
+durationLabel(dur) { const m = Math.round(dur * 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); }
+countdown(t, day) {
+  if (t.done || !t.time || day === null) return '';
+  const p = t.time.split(':'), clock = this.now().getHours() * 60 + this.now().getMinutes();
+  const left = (day - this.today()) * 1440 + Number(p[0]) * 60 + Number(p[1]) - clock;
+  if (left <= 0) return left > -((t.dur || 1) * 60) ? 'Now' : '';
+  if (left >= 1440) return '';
+  return 'in ' + (left < 60 ? left + ' min' : Math.floor(left / 60) + ' h' + (left % 60 ? ' ' + (left % 60) + ' min' : ''));
+}
+// list order: open before done, overdue on top, then date, priority, time
+order(a, b) {
+  const key = (t) => [t.done ? 1 : 0, this.overdue(t) ? 0 : 1, this.taskDay(t) ?? 1e9, t.prio || 4, t.time || '99:99'];
+  const x = key(a), y = key(b);
+  for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
+  return 0;
+}
+urgent(t, day) {
+  if (t.done || day === null) return false;
+  if (this.overdue(t)) return true;
+  if (day !== this.today()) return false;
+  if (!t.time) return true;
+  const p = t.time.split(':');
+  return Number(p[0]) * 60 + Number(p[1]) - (this.now().getHours() * 60 + this.now().getMinutes()) <= 120;
+}
+overdue(t) {
+  const d = this.taskDay(t);
+  if (t.done || d === null) return false;
+  if (d < this.today()) return true;
+  if (d > this.today() || !t.time) return false;
+  const p = t.time.split(':');
+  return Number(p[0]) * 60 + Number(p[1]) + (t.dur || 0) * 60 < this.now().getHours() * 60 + this.now().getMinutes();
+}
+// ---- data helpers ----
+newId(prefix) { this.seq = (this.seq || 0) + 1; return prefix + Date.now().toString(36) + this.seq; }
 fmt(v) { return Number(v).toLocaleString('en-US'); }
 level(v, g) { const r = v / g; return v <= 0 ? 0 : r < 0.34 ? 1 : r < 0.67 ? 2 : r < 1 ? 3 : 4; }
-dateLabel(i) { const d = this.today() - (181 - i); return this.at(d).getUTCDate() + ' ' + this.mon(d).slice(0, 3); }
-parse(text) {
-  const c = [];
-  const day = this.dayOf(text);
-  if (day !== null) c.push(this.rel(day));
-  const t = text.match(/\b(\d{1,2}):(\d{2})\b/);
-  if (t) c.push(t[0]);
-  const tag = text.match(/#(\S+)/);
-  if (tag) c.push('#' + tag[1]);
-  return c;
+heat(color, level) { const rgb = this.colors()[color] || this.colors().green; return level === 0 ? 'var(--g0)' : 'rgba(' + rgb + ',' + [0, 0.3, 0.52, 0.76, 1][level] + ')'; }
+colors() { return { green: '46,160,87', teal: '20,160,160', blue: '56,130,222', purple: '132,92,224', pink: '214,66,148', red: '222,66,56', orange: '232,116,22', yellow: '222,172,0' }; }
+taskDay(t) { return t.due !== undefined && t.due !== null ? t.due : null; }
+taskMeta(t) { const d = this.taskDay(t); return [d === null ? '' : this.rel(d) + (t.time ? ' ' + t.time : ''), t.tail || ''].filter(Boolean).join(' · ') || 'No date'; }
+series(habit) {
+  const today = this.today(), log = this.state.logs[habit.id] || {};
+  return Array.from({ length: 182 }, (_, i) => log[today - (181 - i)] || 0);
+}
+remove(label, patch) {
+  this.backup = { folders: this.state.folders, tasks: this.state.tasks, notes: this.state.notes, projects: this.state.projects, habits: this.state.habits, logs: this.state.logs, rems: this.state.rems };
+  this.closeRows();
+  this.setState({ ...patch, toast: 'Deleted “' + label + '”', undo: true });
+  this.later();
+}
+say(text) { this.setState({ toast: text, undo: false }); this.later(); }
+later() { clearTimeout(this.toastTimer); this.toastTimer = setTimeout(() => this.setState({ toast: '', undo: false }), 5000); }
+importData(text) {
+  let d = null;
+  try { d = JSON.parse(text); } catch (e) {}
+  if (!d || d.app !== 'few-os' || !Array.isArray(d.tasks) || !Array.isArray(d.projects)) return this.say('This is not a Few OS data file');
+  const s = this.state;
+  this.backup = { tasks: s.tasks, projects: s.projects, notes: s.notes };
+  this.setState({ projects: d.projects, tasks: d.tasks.map((t) => ({ desc: '', due: null, time: '', dur: 0, prio: 4, days: [], done: false, ...t })), notes: s.notes.map((n) => ({ ...n, task: null, pid: null })), filter: 'all', toast: 'Imported ' + d.tasks.length + ' tasks', undo: true });
+  this.later();
+}
+demoData() {
+  const d = this.today();
+  const logs = {};
+  [['steps', 19000, 100, 2], ['water', 2000, 250, 7], ['read', 20, 1, 11], ['med', 10, 5, 17]].forEach(([id, goal, round, seed]) => {
+    logs[id] = {};
+    for (let i = 1; i < 182; i++) {
+      const x = Math.abs(Math.sin(i * 12.9898 + seed) * 43758.5453) % 1;
+      const v = x < 0.12 ? 0 : x < 0.3 ? 0.3 : x < 0.48 ? 0.6 : x < 0.6 ? 0.85 : 1 + (x - 0.6) * 0.2;
+      if (v) logs[id][d - i] = Math.round(goal * v / round) * round;
+    }
+    for (let i = 1; i <= 4; i++) logs[id][d - i] = goal;
+  });
+  logs.steps[d] = 5900; logs.water[d] = 1250;
+  return {
+    projects: [{ id: 'ind', name: 'Indicator redesign', type: 'Work', why: 'Old one is hard to read' }, { id: 'stat', name: 'Statistics', type: 'Study', why: 'Homework and labs', sections: ['Report'] }, { id: 'side', name: 'Side project', type: 'Want', why: 'My own note summarising tool' }],
+    habits: [{ id: 'steps', name: 'Incline walking', unit: 'steps', goal: 19000, step: 1000, color: 'green' }, { id: 'water', name: 'Water', unit: 'ml', goal: 2000, step: 250, color: 'blue' }, { id: 'read', name: 'Reading', unit: 'pages', goal: 20, step: 5, color: 'orange' }, { id: 'med', name: 'Meditation', unit: 'min', goal: 10, step: 5, color: 'purple' }],
+    logs,
+    rems: { steps: [{ t: '09:00', on: true }, { t: '13:00', on: true }] },
+    tasks: [
+      { id: 'm', pid: 'stat', sec: 'Report', title: 'Statistics report: hypothesis testing', desc: 'Test if study hours change the exam score.\nUse the class survey data (n = 42).\nHand in as one PDF, 3 pages max.', due: d, time: '23:00', dur: 2, prio: 1, rem: '30 min before', done: false },
+      { id: 'a', pid: 'stat', title: 'Submit stats homework', desc: 'Questions 1-5. Recheck the confidence interval formula.', due: d + 1, time: '09:00', dur: 0, prio: 1, rem: '1 hour before', done: false },
+      { id: 'b', pid: 'ind', title: 'Split signal and filter', desc: 'Compare with the last experiment.', due: d, time: '23:30', dur: 0.75, prio: 2, done: false },
+      { id: 'f', pid: 'stat', title: 'Statistics class', due: d, time: '13:00', dur: 1.5, repeat: 'weekly', days: [this.at(d).getUTCDay(), this.at(d + 3).getUTCDay()], done: false },
+      { id: 'g', pid: null, title: 'Read a book', desc: 'Now reading: trading psychology', due: d, time: '', dur: 0, repeat: 'daily', done: false },
+      { id: 'h', pid: 'side', title: 'Sketch side project idea', due: d + 4, time: '', dur: 0, done: false },
+      { id: 'i', pid: 'stat', title: 'Write lab report', due: d - 2, time: '', dur: 0, prio: 3, done: false },
+      { id: 'e', pid: null, title: 'Reply to professor', due: null, time: '', dur: 0, done: false },
+      { id: 'c', pid: 'ind', title: 'List problems with the old indicator', due: d - 1, time: '', dur: 0, done: true }
+    ],
+    notes: [
+      { id: 'n1', title: 'New indicator', pid: 'ind', task: 'b', blocks: [{ k: 'h2', t: 'Problem' }, { k: 'p', t: 'Hard to read, too many values on one screen.' }, { k: 'h2', t: 'How to do it' }, { k: 'b', t: 'Split signal and filter' }, { k: 'b', t: 'Compare with [[Last experiment]]' }, { k: 't', t: 'Write the one-page summary' }] },
+      { id: 'n2', title: 'Last experiment', pid: 'ind', task: null, blocks: [{ k: 'p', t: 'Data that [[New indicator]] needs.' }] },
+      { id: 'n3', title: 'Hypothesis test plan', pid: 'stat', task: 'm', blocks: [{ k: 'h2', t: 'What the teacher wants' }, { k: 'p', t: 'State H0 and H1, pick a test, show the result and say what it means.' }, { k: 'h2', t: 'Steps' }, { k: 't', t: 'Clean the survey data', done: true }, { k: 't', t: 'Check the data is roughly normal', done: false }, { k: 't', t: 'Run a t-test at 0.05', done: false }, { k: 'b', t: 'Put the chart on page 2' }] }
+    ]
+  };
 }
 renderVals() {
+  if (this.props.demo && !this.seeded) { this.seeded = true; Object.assign(this.state, this.demoData()); }
   const s = this.state;
   const theme = s.theme || this.props.theme || 'light';
   const screen = s.screen || this.props.screen || 'home';
   const set = (o) => () => this.setState(o);
-  const toggle = (id) => () => this.setState({ tasks: s.tasks.map((t) => t.id === id ? { ...t, done: !t.done } : t) });
-  const kind = { stat: ['Study', 'var(--study)'], ind: ['Work', 'var(--work)'], side: ['Want', 'var(--want)'] };
-  const view = (t) => { const k = kind[t.pid] || ['Personal', 'var(--habit)']; return { ...t, type: k[0], color: k[1], status: t.done ? 'Done' : this.taskDay(t) !== null && this.taskDay(t) < this.today() ? 'Overdue' : 'Upcoming', meta: this.taskMeta(t), aria: (t.done ? 'Mark as not done: ' : 'Mark as done: ') + t.title, box: t.done ? 'var(--dark)' : 'transparent', tick: t.done ? 1 : 0, ring: ({ 1: '#d9363e', 2: 'var(--orange)', 3: 'var(--study)' })[t.prio] || 'var(--mut)', hasPhoto: !!t.photo, photo: t.photo || '', rem: t.rem || '', toggle: toggle(t.id) }; };
+  const today = this.today(), clock = this.now().getHours() + this.now().getMinutes() / 60;
+  const typeColor = { Study: 'var(--study)', Work: 'var(--work)', Want: 'var(--want)', Personal: 'var(--habit)' };
+  const proj = (pid) => s.projects.find((p) => p.id === pid);
+  const kind = (pid) => { const p = proj(pid); return p ? [p.type, typeColor[p.type]] : ['Personal', typeColor.Personal]; };
+  const act = (label, run, bg, fg) => ({ id: label, label, run: () => { this.closeRows(); run(); }, bg: bg || 'var(--soft)', fg: fg || 'var(--ink)' });
+  const del = (run) => act('Delete', run, '#c8362d', '#fff');
 
-  const defsP = [
-    { id: 'ind', name: 'Indicator redesign', why: 'Old one is hard to read at a glance', chart: true, tiles: false, icons: [] },
-    { id: 'stat', name: 'Statistics', why: 'Homework and labs for stats', chart: false, tiles: true, icons: ['M5 4h10l4 4v12H5zM9 12h6M9 16h6', 'M5 19V11M12 19V5M19 19v-6'] },
-    { id: 'side', name: 'Side project', why: 'My own note summarising tool', chart: false, tiles: true, icons: ['M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z', 'm4 20 4-1L19 8l-3-3L5 16z'] }
-  ];
+  // ---- tasks ----
+  const patchTask = (id, patch) => this.setState({ tasks: s.tasks.map((t) => t.id === id ? { ...t, ...patch } : t) });
+  const toggle = (id) => () => {
+    const t = s.tasks.find((x) => x.id === id);
+    if (!t.repeat || t.done) {
+      this.backup = { folders: s.folders, tasks: s.tasks, notes: s.notes, projects: s.projects, habits: s.habits, logs: s.logs, rems: s.rems };
+      patchTask(id, { done: !t.done });
+      if (!t.done) { this.setState({ toast: 'Done: ' + t.title, undo: true }); this.later(); }
+      return;
+    }
+    this.backup = { folders: s.folders, tasks: s.tasks, notes: s.notes, projects: s.projects, habits: s.habits, logs: s.logs, rems: s.rems };
+    const next = this.nextDue(t);
+    this.setState({ tasks: s.tasks.map((x) => x.id === id ? { ...x, due: next } : x).concat([{ ...t, id: this.newId('t'), done: true, repeat: '', days: [], due: t.due ?? today }]), toast: 'Done. Next: ' + this.rel(next), undo: true });
+    this.later();
+  };
+  const removeTask = (t) => this.remove(t.title, { tasks: s.tasks.filter((x) => x.id !== t.id), notes: s.notes.map((n) => n.task === t.id ? { ...n, task: null } : n) });
+  const editTask = (t) => this.setState({ quick: true, panel: '', toast: '', editId: t.id, qText: t.title, f: { sec: t.sec || '', repeat: t.repeat || '', days: t.days || [], day: t.due === null || t.due === undefined ? 0 : t.due, iso: t.due ? this.iso(t.due) : '', time: t.time || '', dur: t.dur || 0, prio: t.prio || 4, pid: t.pid || '', rem: t.rem || '', desc: t.desc || '', photo: t.photo || '' } });
+  const PATHS = { folder: 'M3 7h6l2 2h10v10H3z', date: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', alert: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v6M12 16.500v.500', repeat: 'M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3', dur: 'M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', bell: 'M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4', flag: 'M5 21V4h11l-2 4 2 4H5' };
+  const view = (t) => {
+    const k = kind(t.pid), d = this.taskDay(t), late = this.overdue(t), p = proj(t.pid), left = this.countdown(t, d);
+    const chip = (icon, text, color, bg) => ({ id: icon, d: PATHS[icon], text, color: color || 'var(--mut)', bg: bg || 'var(--raise)' });
+    // red means time is short: overdue, a time within two hours, or a deadline today with no time
+    const urgent = this.urgent(t, d);
+    const top = [], chips = [];
+    if (p) top.push(chip('folder', p.name + (t.sec ? ' / ' + t.sec : ''), k[1]));
+    if (t.prio && t.prio < 4) top.push(chip('flag', 'Priority ' + t.prio, t.prio === 1 ? 'var(--p1)' : t.prio === 2 ? 'var(--p2)' : 'var(--mut)'));
+    // one chip for the time: date, countdown, and a bell when a reminder is set
+    if (d !== null) chips.push(chip(late ? 'alert' : t.rem ? 'bell' : 'date', this.rel(d) + (t.time ? ' at ' + t.time : '') + (left ? ' · ' + left : ''), late ? '#a3201a' : urgent ? '#fff' : 'var(--ink)', late ? '#fff' : urgent ? '#d9363e' : ''));
+    if (t.repeat) chips.push(chip('repeat', this.repeatLabel(t)));
+    return { ...t, type: k[0], color: k[1], cls: late ? 'mx-late' : '', durText: t.dur ? this.durationLabel(t.dur) : '', chips: top.concat(chips), top, when: chips, desc: t.desc || '', status: t.done ? 'Done' : late ? 'Overdue' : 'Upcoming', meta: this.taskMeta(t), aria: (t.done ? 'Mark as not done: ' : 'Mark as done: ') + t.title, deco: t.done ? 'line-through' : 'none', box: t.done ? 'var(--dark)' : 'transparent', ring: t.prio === 1 ? 'var(--p1)' : t.prio === 2 ? 'var(--p2)' : 'var(--mut)', hasPhoto: !!t.photo, photo: t.photo || '', rem: t.rem || '', toggle: toggle(t.id), edit: () => editTask(t), show: () => this.setState({ pop: t.id, popDay: t.due ?? null }),
+      acts: [act('Edit', () => editTask(t)), act('Tomorrow', () => patchTask(t.id, { due: today + 1 })), del(() => removeTask(t))] };
+  };
+
+  // ---- projects ----
+  const projectForm = (p) => this.setState({ sheet: { kind: 'project', id: p ? p.id : null, name: p ? p.name : '', why: p ? p.why : '', type: p ? p.type : 'Work', error: '' } });
+  const removeProject = (p) => this.remove(p.name, { projects: s.projects.filter((x) => x.id !== p.id), tasks: s.tasks.map((t) => t.pid === p.id ? { ...t, pid: null } : t), notes: s.notes.map((n) => n.pid === p.id ? { ...n, pid: null } : n), ...(screen === 'project' ? { screen: 'projects' } : {}) });
   const q = s.q.trim().toLowerCase();
-  const allProjects = defsP.map((p) => {
-    const its = s.tasks.filter((t) => t.pid === p.id);
-    const dn = its.filter((t) => t.done).length;
-    return { ...p, type: kind[p.id][0], color: kind[p.id][1], count: dn + '/' + its.length, pct: its.length ? Math.round(dn / its.length * 100) : 0, items: its.map(view), open: set({ pid: p.id, screen: 'project' }) };
+  const allProjects = s.projects.map((p) => {
+    const its = s.tasks.filter((t) => t.pid === p.id), dn = its.filter((t) => t.done).length;
+    const names = (p.sections || []).filter((n) => its.some((t) => t.sec === n));
+    const groups = [''].concat(names).map((name) => ({ id: name || 'none', name, named: !!name, items: its.filter((t) => (names.includes(t.sec) ? t.sec : '') === name).sort((x, y) => this.order(x, y)).map(view) })).filter((g) => g.items.length);
+    return { ...p, groups, color: typeColor[p.type], why: p.why || 'No description', count: dn + '/' + its.length, pct: its.length ? Math.round(dn / its.length * 100) : 0, items: its.slice().sort((x, y) => this.order(x, y)).map(view), open: set({ pid: p.id, screen: 'project' }), edit: () => projectForm(p), remove: () => removeProject(p), acts: [act('Edit', () => projectForm(p)), del(() => removeProject(p))] };
   });
   const projects = screen === 'home' && q ? allProjects.filter((p) => (p.name + p.why).toLowerCase().includes(q)) : allProjects;
-  const found = s.tasks.filter((t) => !q || (t.title + this.taskMeta(t)).toLowerCase().includes(q)).sort((x, y) => x.done - y.done || (this.taskDay(x) ?? 1e9) - (this.taskDay(y) ?? 1e9));
-  const todayTasks = (s.all || q ? found : found.slice(0, 3)).map(view);
+  const cur = allProjects.find((p) => p.id === s.pid) || { name: '', why: '', pct: 0, items: [], groups: [], edit: () => {}, remove: () => {} };
+  const found = s.tasks.filter((t) => !q || (t.title + this.taskMeta(t)).toLowerCase().includes(q)).sort((x, y) => this.order(x, y));
+  const open = s.tasks.filter((t) => !t.done);
+  const groups = {
+    all: open,
+    today: open.filter((t) => this.taskDay(t) !== null && this.taskDay(t) <= today),
+    upcoming: open.filter((t) => this.taskDay(t) !== null && this.taskDay(t) > today),
+    p1: open.filter((t) => t.prio === 1),
+    easy: open
+  };
+  const picked = found.filter((t) => groups[s.filter].includes(t));
+  if (s.filter === 'easy') picked.sort((x, y) => (x.dur || 1e9) - (y.dur || 1e9) || this.order(x, y));
+  const todayTasks = picked.map(view);
+  const sortNames = [['all', 'All'], ['today', 'Today'], ['upcoming', 'Upcoming'], ['p1', 'P1'], ['easy', 'Easy']];
+  const sorts = sortNames.map((x) => ({ id: x[0], label: x[1], count: groups[x[0]].length, bg: s.filter === x[0] ? 'var(--soft)' : 'transparent', fw: s.filter === x[0] ? 600 : 400, pick: set({ filter: x[0], sortOpen: false }) }));
+  const sortLabel = sortNames.find((x) => x[0] === s.filter)[1];
+
+  // ---- notes ----
+  const removeNote = (n) => this.remove(n.title || 'Untitled', { notes: s.notes.filter((x) => x.id !== n.id), menu: null, ...(screen === 'note' ? { screen: 'notes' } : {}) });
+  const copyNote = (n) => { const id = this.newId('n'); this.setState({ notes: [{ ...n, id, title: (n.title || 'Untitled') + ' copy', task: null, blocks: n.blocks.map((b, i) => ({ ...b, id: id + '-' + i })) }].concat(s.notes) }); };
+  const noteActs = (id) => { const n = s.notes.find((x) => x.id === id); return [act('Move', () => this.setState({ moving: id })), act('Duplicate', () => copyNote(n)), del(() => removeNote(n))]; };
+  const folderOf = (n) => n.folder && s.folders.some((f_) => f_.id === n.folder) ? n.folder : n.pid && proj(n.pid) ? 'p:' + n.pid : 'none';
 
   const openNote = (id) => set({ nid: id, screen: 'note', menu: null });
-  const noteKind = (n) => kind[n.pid] || ['Personal', 'var(--habit)'];
+  const noteKind = (n) => kind(n.pid);
   const plain = (t) => t.replace(/\[\[|\]\]/g, '');
   const linksTo = (a, b) => a.blocks.some((x) => (x.t + ' ' + (x.sub || '')).includes('[[' + b.title + ']]'));
-  const noteRow = (n) => { const back = s.notes.filter((o) => o.id !== n.id && n.title && linksTo(o, n)).length; const first = n.blocks.find((x) => !/^h/.test(x.k) && x.t); return { title: n.title || 'Untitled', preview: first ? plain(first.t) : 'No additional text', type: noteKind(n)[0], color: noteKind(n)[1], links: back ? back + (back === 1 ? ' backlink' : ' backlinks') : (n.task ? 'linked to a task' : ''), open: openNote(n.id) }; };
+  const noteRow = (n) => { const back = s.notes.filter((o) => o.id !== n.id && n.title && linksTo(o, n)).length; const first = n.blocks.find((x) => !/^h/.test(x.k) && x.t); return { title: n.title || 'Untitled', preview: first ? plain(first.t) : 'No additional text', type: noteKind(n)[0], color: noteKind(n)[1], links: back ? back + (back === 1 ? ' backlink' : ' backlinks') : (n.task ? 'linked to a task' : ''), open: openNote(n.id), id: n.id, acts: noteActs(n.id) }; };
   const nq = s.nq.trim().toLowerCase();
   const noteList = s.notes.filter((n) => !nq || (n.title + n.blocks.map((x) => x.t).join(' ')).toLowerCase().includes(nq)).map(noteRow);
   const curNotes = s.notes.filter((n) => n.pid === s.pid).map(noteRow);
-  const cn = s.notes.find((n) => n.id === s.nid) || s.notes[0];
+  const cn = s.notes.find((n) => n.id === s.nid) || { id: 'none', title: '', blocks: [] };
   const linked = s.tasks.find((t) => t.id === cn.task);
   const backs = s.notes.filter((o) => o.id !== cn.id && cn.title && linksTo(o, cn)).map((o) => ({ title: o.title || 'Untitled', open: openNote(o.id) }));
   const blocks = (cn.blocks.length ? cn.blocks : [{ k: 'p', t: '' }]).map((x, i) => ({ ...x, id: x.id || cn.id + '-' + i }));
@@ -467,8 +972,8 @@ renderVals() {
     else if (c.act === 'default') edit(i, { t, c: '', bg: '' }, done);
     else if (c.act === 'date') edit(i, { t: (t ? t + ' ' : '') + this.at(this.today()).getUTCDate() + ' ' + this.mon(this.today()).slice(0, 3) + ' ' + this.at(this.today()).getUTCFullYear() }, done);
     else if (c.act === 'link') { const other = s.notes.find((n) => n.id !== cn.id && n.title); edit(i, { t: (t ? t + ' ' : '') + '[[' + (other ? other.title : 'New note') + ']]' }, done); }
-    else if (c.act === 'page') { const id = 'n' + (s.notes.length + 1), title = t || 'Sub-note ' + (s.notes.length + 1); this.setState({ notes: s.notes.map((n) => n.id === cn.id ? { ...n, blocks: blocks.map((y, j) => j === i ? { ...y, k: 'p', t: '[[' + title + ']]' } : y) } : n).concat([{ id, title, pid: cn.pid, task: null, blocks: [] }]), nid: id, menu: null }); focusOn(id + '-0', 0); }
-    else if (c.act === 'task') { if (!t) edit(i, { t }, { menu: null, toast: 'Write the task on this line first.' }); else edit(i, { t, k: 't' }, { menu: null, toast: 'Added “' + t + '” to your to-do.', tasks: s.tasks.concat([{ id: s.tasks.length + 1, pid: cn.pid, g: 'do', title: t, tail: 'From note ' + (cn.title || 'Untitled'), done: false }]) }); clearTimeout(this.toastTimer); this.toastTimer = setTimeout(() => this.setState({ toast: '' }), 3200); }
+    else if (c.act === 'page') { const id = this.newId('n'), title = t || 'Sub-note ' + (s.notes.length + 1); this.setState({ notes: s.notes.map((n) => n.id === cn.id ? { ...n, blocks: blocks.map((y, j) => j === i ? { ...y, k: 'p', t: '[[' + title + ']]' } : y) } : n).concat([{ id, title, pid: cn.pid, task: null, blocks: [] }]), nid: id, menu: null }); focusOn(id + '-0', 0); }
+    else if (c.act === 'task') { if (!t) edit(i, { t }, { menu: null, toast: 'Write the task on this line first.' }); else edit(i, { t, k: 't' }, { menu: null, toast: 'Added “' + t + '” to your to-do.', tasks: s.tasks.concat([{ id: this.newId('t'), pid: cn.pid, due: null, time: '', dur: 1, title: t, tail: 'From note ' + (cn.title || 'Untitled'), done: false }]) }); clearTimeout(this.toastTimer); this.toastTimer = setTimeout(() => this.setState({ toast: '' }), 3200); }
     else if (c.act === 'duplicate') { const copy = { ...x, t, id: uid() }; save(blocks.slice(0, i).concat([{ ...x, t }, copy], blocks.slice(i + 1)), done); }
     else if (c.act === 'delete') removeAt(i);
     else { const j = c.act === 'up' ? i - 1 : i + 1; const next = blocks.slice(); next[i] = { ...x, t }; if (j >= 0 && j < next.length) [next[i], next[j]] = [next[j], next[i]]; save(next, done); }
@@ -528,7 +1033,7 @@ renderVals() {
           save(blocks.slice(0, i - 1).concat([{ ...prev, t: prev.t + x.t }], blocks.slice(i + 1)), { menu: null }); focusOn(prev.id, prev.t.length);
         }
       },
-      links: (x.t.match(/\[\[[^\]]+\]\]/g) || []).map((m) => { const title = m.slice(2, -2); const to = s.notes.find((n) => n.title === title); return { title, open: to ? openNote(to.id) : () => { const id = 'n' + (s.notes.length + 1); this.setState({ notes: s.notes.concat([{ id, title, pid: cn.pid, task: null, blocks: [] }]), nid: id, menu: null }); } }; }),
+      links: (x.t.match(/\[\[[^\]]+\]\]/g) || []).map((m) => { const title = m.slice(2, -2); const to = s.notes.find((n) => n.title === title); return { title, open: to ? openNote(to.id) : () => { const id = this.newId('n'); this.setState({ notes: s.notes.concat([{ id, title, pid: cn.pid, task: null, blocks: [] }]), nid: id, menu: null }); } }; }),
       cells: (x.rows || []).flatMap((r, ri) => r.map((v, ci) => ({ v, aria: 'Row ' + (ri + 1) + ' column ' + (ci + 1), fw: ri === 0 ? 600 : 400, type: (e) => edit(i, { rows: x.rows.map((rr, a) => a === ri ? rr.map((vv, b) => b === ci ? e.target.value : vv) : rr) }) }))),
       addRow: () => edit(i, { rows: (x.rows || []).concat([['', '']]) }),
       src: x.src || '', hasSrc: !!x.src, noSrc: !x.src, pick: (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; shrink(file, (url) => edit(i, { src: url })); },
@@ -537,171 +1042,353 @@ renderVals() {
   });
   const tailFocus = () => { const last = blocks[blocks.length - 1]; if (last.k === 'p') { if (!cn.blocks.length) save(blocks, { menu: null }); const el = this.root && this.root.querySelector('[data-b="' + last.id + '"]'); if (el) el.focus(); else focusOn(last.id); } else insertAfter(blocks.length - 1, { k: 'p' }); };
   const note = {
-    title: cn.title, hasTask: !!linked, task: linked ? view(linked) : {}, backlinks: backs, hasBack: backs.length > 0, backCount: backs.length,
+    remove: () => removeNote(cn), title: cn.title, hasTask: !!linked, task: linked ? view(linked) : {}, backlinks: backs, hasBack: backs.length > 0, backCount: backs.length,
     rename: (e) => { const to = e.target.value.replace(/\n/g, ' '); this.setState({ notes: s.notes.map((n) => ({ ...n, title: n.id === cn.id ? to : n.title, blocks: cn.title && to ? n.blocks.map((x) => ({ ...x, t: x.t.split('[[' + cn.title + ']]').join('[[' + to + ']]') })) : n.blocks })) }); },
     titleKey: (e) => { if (e.key === 'Enter' && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.preventDefault(); if (!cn.blocks.length) save(blocks); focusOn(blocks[0].id, 0); this.forceUpdate(); } },
     blocks: lines, tail: tailFocus,
     openMenu: () => { let i = blocks.length - 1; const last = blocks[i]; if (last.k === 'p' && !last.t) { edit(i, { t: '/' }, { menu: last.id }); focusOn(last.id, 1); } else { insertAfter(i, { k: 'p', t: '/' }); const id = cn.id + '-x' + this.seq; this.setState({ menu: id }); focusOn(id, 1); } }
   };
 
-  const today = this.today(), seed = this.seedDay(), clock = this.now().getHours() + this.now().getMinutes() / 60;
-  const day = s.day || today;
-  const week = Array.from({ length: 7 }, (_, i) => {
-    const n = today + i, on = n === day;
-    return { w: this.wd(n), n: this.at(n).getUTCDate(), bg: on ? 'var(--card)' : 'transparent', sh: on ? 'var(--sh)' : 'none', pick: set({ day: n }) };
+
+  // ---- note folders and gallery ----
+  const ICON = { project: 'M3 7h6l2 2h10v10H3z', custom: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7', none: 'M4 13h5l1 3h4l1-3h5M4 13l2-8h12l2 8v6H4z' };
+  const folderList = s.projects.map((p) => ({ id: 'p:' + p.id, name: p.name, icon: ICON.project }))
+    .concat(s.folders.map((f_) => ({ id: f_.id, name: f_.name, icon: ICON.custom })))
+    .concat(s.notes.some((n) => folderOf(n) === 'none') ? [{ id: 'none', name: 'Unfiled', icon: ICON.none }] : []);
+  const openFolder = folderList.find((f_) => f_.id === s.folder) || null;
+  const folderCards = folderList.map((f_) => {
+    const inside = s.notes.filter((n) => folderOf(n) === f_.id);
+    const papers = inside.slice(0, 3).map((n, i) => ({ id: n.id, text: (n.title || 'Untitled') + ' ' + n.blocks.map((b) => plain(b.t || '')).join(' ').slice(0, 90), left: ['22%', '8%', '36%'][i], turn: ['0deg', '-7deg', '7deg'][i] })).reverse();
+    return { ...f_, papers, count: inside.length === 1 ? '1 note' : inside.length + ' notes', aria: f_.name + ', ' + inside.length + ' notes', open: () => this.setState({ folder: f_.id }) };
   });
+  const shownNotes = openFolder ? noteList.filter((r) => folderOf(s.notes.find((n) => n.id === r.id)) === openFolder.id) : noteList;
+  const gallery = shownNotes.map((r) => {
+    const n = s.notes.find((x) => x.id === r.id), image = (n.blocks.find((b) => b.k === 'img' && b.src) || {}).src || '';
+    const lines = n.blocks.filter((b) => b.t).slice(0, image ? 3 : 8).map((b, i) => ({ id: i, text: (b.k === 'b' ? '• ' : b.k === 't' ? '○ ' : '') + plain(b.t), fw: /^h/.test(b.k) ? 600 : 400, fg: /^h/.test(b.k) ? 'var(--ink)' : 'var(--mut)' }));
+    return { id: r.id, title: r.title, open: r.open, image, lines };
+  });
+  const view_ = openFolder ? 'list' : s.noteView;
+  const views = [['list', 'List'], ['folders', 'Folders'], ['gallery', 'Gallery']].map((x) => ({ id: x[0], label: x[1], bg: s.noteView === x[0] ? 'var(--dark)' : 'transparent', fg: s.noteView === x[0] ? 'var(--ondark)' : 'var(--ink)', pick: set({ noteView: x[0] }) }));
+  const moveNote = (target) => () => this.setState({ moving: null, notes: s.notes.map((n) => n.id !== s.moving ? n : target.startsWith('p:') ? { ...n, pid: target.slice(2), folder: null } : target === 'none' ? { ...n, pid: null, folder: null } : { ...n, folder: target }) });
+  const movingNote = s.notes.find((n) => n.id === s.moving);
+  const moveTargets = !movingNote ? [] : [{ id: 'none', name: 'No folder' }].concat(s.projects.map((p) => ({ id: 'p:' + p.id, name: p.name }))).concat(s.folders).map((m) => ({ id: m.id, name: m.name, bg: folderOf(movingNote) === m.id ? 'var(--soft)' : 'transparent', pick: moveNote(m.id) }));
+  const folderProps = {
+    notesTitle: openFolder ? openFolder.name : 'Notes', atRoot: !openFolder, inFolder: !!openFolder, customFolder: !!openFolder && s.folders.some((f_) => f_.id === openFolder.id),
+    showList: view_ === 'list', showFolders: view_ === 'folders', showGallery: view_ === 'gallery', views, folderCards, gallery, moving: !!movingNote, moveTargets, closeMove: set({ moving: null }),
+    newFolder: () => this.setState({ sheet: { kind: 'folder', id: null, name: '', error: '' } }),
+    removeFolder: () => this.remove(openFolder.name, { folders: s.folders.filter((f_) => f_.id !== openFolder.id), notes: s.notes.map((n) => n.folder === openFolder.id ? { ...n, folder: null } : n), folder: null })
+  };
+  const notesInView = view_ === 'folders' ? folderCards.length : shownNotes.length;
+
+  // ---- schedule ----
+  const day = s.day || today;
+  const week = Array.from({ length: 7 }, (_, i) => { const n = today + i, on = n === day; return { id: n, w: this.wd(n), n: this.at(n).getUTCDate(), bg: on ? 'var(--card)' : 'transparent', sh: on ? 'var(--sh)' : 'none', pick: set({ day: n }) }; });
   const monthLabel = this.mon(day) + ' ' + this.at(day).getUTCFullYear();
-  const typ = { s: ['Study', 'var(--study)'], w: ['Work', 'var(--work)'], n: ['Want', 'var(--want)'], h: ['Habit', 'var(--habit)'], p: ['Personal', 'var(--habit)'] };
-  const base = {
-    0: [['a', 8, 1, 'h', 'Incline walking', 'Goal 19,000 steps. Set an incline you can hold.'], ['b', 10, 2, 's', 'Stats homework', 'Questions 1–5. Recheck the confidence interval formula.'], ['c', 14, 1.5, 'n', 'Sketch side project idea', 'Write down which notes to summarise first.'], ['e', 16, 1, 'w', 'Split signal and filter', 'Compare with last experiment’s notes.'], ['d', 20, 1, 'h', 'Read a book', 'About 20 pages.']],
-    1: [['a', 8, 1, 'h', 'Incline walking', 'Goal 19,000 steps.'], ['b', 9, 1, 's', 'Submit stats homework', 'Upload as PDF.'], ['c', 11, 1, 'w', 'Indicator discussion', 'Ask about evaluation criteria.'], ['d', 13.5, 2, 'w', 'Split signal and filter', 'Summarise results on one page.']],
-    3: [['b', 10, 2, 's', 'Write lab report', 'Start with the results table.']],
-    5: [['c', 13, 2, 'w', 'Indicator one-pager', 'New structure with a sample screen.']]
-  };
-  const list = (base[day - seed] || [['a', 8, 1, 'h', 'Incline walking', 'Goal 19,000 steps.']]).concat(s.placed[day] || []).slice().sort((x, y) => x[1] - y[1]);
-  const hm = (x) => { const t = Math.round(x * 60); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+  const hm = (x) => { const t = Math.round(x * 60); return String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0') + (t > 1440 ? ' (+1)' : ''); };
+  const startOf = (t) => { const p = t.time.split(':'); return Number(p[0]) + Number(p[1]) / 60; };
   const label = (x) => { const now = day === today && Math.floor(x) === Math.floor(clock); return { t: hm(x), bg: now ? 'var(--card)' : 'transparent', fg: now ? 'var(--ink)' : 'var(--mut)' }; };
-  const placedNames = Object.values(s.placed).flat().map((e) => e[4]);
-  const todo = [['Read paper', 1, 's'], ['Reply email', 0.5, 'w']].filter((u) => !placedNames.includes(u[0]));
-  const rows = [];
-  let cursor = 8;
-  const gap = (from, to) => {
-    const len = to - from, u = todo.find((x) => x[1] <= len);
-    rows.push({ isEvent: false, isGap: true, labels: [label(from)], gap: 'Free ' + (len < 1 ? Math.round(len * 60) + ' min' : +len.toFixed(2) + ' h') + (u ? ' · tap to add “' + u[0] + '”' : ''), place: u ? () => { const id = 'u' + u[0]; this.setState({ ev: id, placed: { ...s.placed, [day]: (s.placed[day] || []).concat([[id, from, u[1], u[2], u[0], 'Added from unscheduled tasks.']]) } }); } : () => this.setState({ quick: true, panel: '', toast: '', qText: '', f: { day: null, iso: '', time: hm(from), dur: 1, prio: 4, pid: '', rem: '', desc: '', photo: '', def: day } }) });
-  };
-  list.forEach((e) => {
-    if (e[1] > cursor) gap(cursor, e[1]);
-    const end = e[1] + e[2], c = typ[e[3]], labels = [];
-    for (let x = e[1]; x < end; x += 1) labels.push(label(x));
-    const status = day > today ? 'Upcoming' : day < today || end <= clock ? 'Complete' : e[1] <= clock ? 'In progress' : 'Upcoming';
-    rows.push({ isEvent: true, isGap: false, labels, title: e[4], note: e[5], sel: s.ev === e[0], type: c[0], color: c[1], status, photo: e[6] || '', hasPhoto: !!e[6], rem: e[7] || '', time: hm(e[1]) + ' – ' + hm(end), minH: Math.max(92, e[2] * 72), open: set({ ev: s.ev === e[0] ? '' : e[0] }) });
+  const onDay = s.tasks.filter((t) => this.occurs(t, day));
+  const openPop = (id) => () => this.setState({ pop: id, popDay: day });
+  const allDay = onDay.filter((t) => !t.time).map(view).map((v) => ({ ...v, edit: openPop(v.id), acts: [act('Edit', () => editTask(s.tasks.find((t) => t.id === v.id))), del(() => removeTask(s.tasks.find((t) => t.id === v.id)))] }));
+  const timed = onDay.filter((t) => t.time).sort((a, b) => startOf(a) - startOf(b));
+  const addAt = (from) => () => this.setState({ quick: true, panel: '', toast: '', editId: null, qText: '', f: { repeat: '', days: [], day, iso: this.iso(day), time: hm(from), dur: 0, prio: 4, pid: '', rem: '', desc: '', photo: '' } });
+  const rows = [], PX = 72;
+  const first = timed.length ? Math.min(8, Math.floor(startOf(timed[0]))) : 8;
+  const last = Math.max(22, ...timed.map((t) => Math.ceil(startOf(t) + (t.dur || 1))));
+  let cursor = first, bottom = 0;
+  const free = (h) => { const m = Math.round(h * 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); };
+  const gap = (from, to) => { if (to - from < 0.75) return; const top = Math.max(bottom + 8, (from - first) * PX + 8); rows.push({ id: 'gap' + from, isEvent: false, isGap: true, top, gap: 'Free · ' + free(to - from), place: addAt(from) }); };
+  timed.forEach((t) => {
+    const start = startOf(t), dur = t.dur || 1, end = start + dur, later = t.due !== day, k = kind(t.pid);
+    if (start > cursor) gap(cursor, start);
+    const top = Math.max((start - first) * PX, bottom ? bottom + 4 : 0), h = Math.max(58, dur * PX - 6);
+    bottom = top + h;
+    rows.push({ id: t.id, cls: !later && this.overdue(t) ? 'mx-late' : '', isEvent: true, isGap: false, top, h, title: t.title, type: k[0], color: k[1], deco: t.done ? 'line-through' : 'none', sub: later ? this.repeatLabel(t) : k[0], time: hm(start) + ' - ' + hm(end), open: openPop(t.id),
+      fill: t.done && !later ? k[1] : 'transparent', circle: later ? 0.35 : 1, toggle: later ? openPop(t.id) : toggle(t.id), aria: (t.done ? 'Mark as not done: ' : 'Mark as done: ') + t.title,
+      acts: later ? [act('Edit', () => editTask(t)), del(() => removeTask(t))] : [act('Edit', () => editTask(t)), act('Clear time', () => patchTask(t.id, { time: '' })), del(() => removeTask(t))] });
     cursor = Math.max(cursor, end);
   });
-  if (cursor < 22) gap(cursor, 22);
+  if (cursor < last) gap(cursor, last);
+  const events = rows.filter((r) => r.isEvent), gaps = rows.filter((r) => r.isGap);
+  const canvas = Math.round(Math.max((last - first) * PX, bottom, ...gaps.map((g_) => g_.top + 30)) + 8);
+  // one line down the side: the type colour while a task runs, grey in free time
+  const stops = ['var(--line) 0px'];
+  events.forEach((e) => stops.push('var(--line) ' + Math.max(0, e.top - 14) + 'px', e.color + ' ' + (e.top + 8) + 'px', e.color + ' ' + (e.top + e.h - 8) + 'px', 'var(--line) ' + (e.top + e.h + 14) + 'px'));
+  stops.push('var(--line) ' + canvas + 'px');
+  const line = 'linear-gradient(to bottom,' + stops.join(',') + ')';
+  const zones = events.map((e, i) => ({ id: e.id, top: e.top, h: e.h, color: e.color, name: i && events[i - 1].type === e.type ? '' : e.type }));
+  const hourMarks = Array.from({ length: last - first + 1 }, (_, i) => ({ id: first + i, top: Math.max(0, i * PX - 7), label: hm(first + i) }));
+  const hasNow = day === today && clock >= first && clock <= last, nowTop = Math.round((clock - first) * PX - 6);
 
-  const habits = this.defs().map((h) => {
-    const goal = s.goals[h.id] || h.goal, v = this.series(h);
-    const cells = v.map((x) => ({ bg: 'var(--g' + this.level(x, goal) + ')' }));
-    return { id: h.id, name: h.name, today: this.fmt(v[181]), goal: this.fmt(goal) + ' ' + h.unit, cells, open: set({ hid: h.id, screen: 'habit', cell: null }) };
+  // ---- task popup (calendar) ----
+  let pop = { chips: [] };
+  const pt = s.tasks.find((t) => t.id === s.pop);
+  if (pt) {
+    const v = view(pt), on = s.popDay ?? pt.due, later = !!pt.repeat && on !== pt.due, note_ = s.notes.find((n) => n.task === pt.id);
+    const close = () => this.setState({ pop: null });
+    pop = { ...v, hasNote: !!note_, later,
+      noteTitle: note_ ? note_.title || 'Untitled' : '',
+      noteLines: note_ ? note_.blocks.filter((b) => b.t).slice(0, 8).map((b, i) => ({ id: i, text: (b.k === 'b' ? '•  ' : b.k === 't' ? (b.done ? '✓  ' : '○  ') : '') + plain(b.t), fw: /^h/.test(b.k) ? 600 : 400, fg: /^h/.test(b.k) ? 'var(--ink)' : 'var(--mut)', gapTop: /^h/.test(b.k) && i ? '6px' : '0' })) : [],
+      toggle: () => { if (later) return; close(); v.toggle(); }, circle: later ? 0.35 : 1,
+      edit: () => { editTask(pt); this.setState({ pop: null }); },
+      openNote: () => { if (note_) this.setState({ pop: null, nid: note_.id, screen: 'note', menu: null }); },
+      close,
+      skip: () => { this.backup = { folders: s.folders, tasks: s.tasks, notes: s.notes, projects: s.projects, habits: s.habits, logs: s.logs, rems: s.rems }; this.setState({ pop: null, tasks: s.tasks.map((t) => t.id === pt.id ? { ...t, skip: (t.skip || []).concat([on]) } : t), toast: 'Skipped ' + this.rel(on), undo: true }); this.later(); },
+      deleteLabel: pt.repeat ? 'Delete all repeats' : 'Delete task',
+      remove: () => { this.setState({ pop: null }); removeTask(pt); } };
+  }
+
+  // ---- habits ----
+  const habitForm = (h) => this.setState({ sheet: { kind: 'habit', id: h ? h.id : null, name: h ? h.name : '', unit: h ? h.unit : 'times', goal: String(h ? h.goal : 1), step: String(h ? h.step : 1), color: h ? h.color : 'green', error: '' } });
+  const patchHabit = (id, patch) => this.setState({ habits: s.habits.map((h) => h.id === id ? { ...h, ...patch } : h) });
+  const removeHabit = (h) => { const logs = { ...s.logs }, rems = { ...s.rems }; delete logs[h.id]; delete rems[h.id]; this.remove(h.name, { habits: s.habits.filter((x) => x.id !== h.id), logs, rems, ...(screen === 'habit' ? { screen: 'habits' } : {}) }); };
+  const habits = s.habits.map((h) => {
+    const v = this.series(h);
+    return { id: h.id, name: h.name, color: 'rgb(' + (this.colors()[h.color] || this.colors().green) + ')', today: this.fmt(v[181]), goal: this.fmt(h.goal) + ' ' + h.unit, cells: v.map((x, i) => ({ bg: this.heat(h.color, this.level(x, h.goal)), wait: (320 + i * 13) + 'ms' })), open: set({ hid: h.id, screen: 'habit', cell: null }), acts: [act('Edit', () => habitForm(h)), del(() => removeHabit(h))] };
   });
-
-  const h = this.defs().find((x) => x.id === s.hid);
-  const goal = s.goals[h.id] || h.goal, v = this.series(h);
-  const put = (val) => this.setState({ cell: null, logs: { ...s.logs, [h.id]: { ...(s.logs[h.id] || {}), [this.today()]: Math.max(0, val) } } });
-  let streak = v[181] >= goal ? 1 : 0;
-  for (let i = 180; i >= 0 && v[i] >= goal; i--) streak++;
-  const last = v.slice(182 - 105);
-  const used = last.filter((x) => x > 0);
-  const weekSum = v.slice(175).reduce((a, b) => a + b, 0);
-  const sel = s.cell === null ? 181 : s.cell;
-  const rems = s.rems[h.id] || [{ t: '09:00', on: true }, { t: '13:00', on: true }];
-  const putRems = (r) => this.setState({ rems: { ...s.rems, [h.id]: r } });
-  const d = {
-    name: h.name, today: this.fmt(v[181]), goal: this.fmt(goal) + ' ' + h.unit, pct: Math.round(v[181] / goal * 100),
-    addLabel: '+ ' + this.fmt(h.step) + ' ' + h.unit, subLabel: '− ' + this.fmt(h.step),
-    add: () => put(v[181] + h.step), sub: () => put(v[181] - h.step),
-    cells: last.map((x, k) => { const i = 77 + k; return { bg: 'var(--g' + this.level(x, goal) + ')', ring: i === sel ? '0 0 0 2px var(--ink)' : 'none', tip: this.dateLabel(i) + ' ' + this.fmt(x) + ' ' + h.unit, pick: set({ cell: i }) }; }),
-    tip: this.dateLabel(sel) + ' · ' + this.fmt(v[sel]) + ' ' + h.unit,
-    stats: [
-      { label: 'Goal streak', value: streak + ' days' },
-      { label: 'Check-ins (15 weeks)', value: used.length + ' days' },
-      { label: 'Average per active day', value: this.fmt(((x) => x >= 50 ? Math.round(x) : Math.round(x * 100) / 100)(used.reduce((a, b) => a + b, 0) / (used.length || 1))) + ' ' + h.unit },
-      { label: 'Days at goal', value: last.filter((x) => x >= goal).length + ' days' }
-    ],
-    week: this.fmt(weekSum), weekGoal: this.fmt(goal * 7) + ' ' + h.unit, weekPct: Math.min(100, Math.round(weekSum / (goal * 7) * 100)),
-    goalUp: () => this.setState({ goals: { ...s.goals, [h.id]: goal + h.step } }),
-    goalDown: () => this.setState({ goals: { ...s.goals, [h.id]: Math.max(h.step, goal - h.step) } }),
-    rems: rems.map((r, i) => ({ t: r.t, label: r.on ? 'On' : 'Off', aria: 'Reminder ' + r.t + (r.on ? ' on' : ' off'), bg: r.on ? 'var(--pill)' : 'var(--chip)', fg: r.on ? 'var(--onpill)' : 'var(--mut)', toggle: () => putRems(rems.map((x, j) => j === i ? { ...x, on: !x.on } : x)) })),
-    addRem: () => { const next = ['07:00', '18:00', '21:00', '22:00'].find((t) => !rems.some((r) => r.t === t)); if (next) putRems(rems.concat([{ t: next, on: true }])); }
-  };
-
-  const all = this.defs().map((x) => ({ v: this.series(x), g: s.goals[x.id] || x.goal }));
-  const score = (i) => all.filter((x) => x.v[i] >= x.g).length;
-  const perf = Array.from({ length: 18 }, (_, k) => { const n = score(164 + k); return { delay: (k * 22) + 'ms', sq: [5, 4, 3, 2, 1, 0].map((row) => ({ c: row <= n ? 'var(--dark)' : 'var(--soft)' })) }; });
+  let d = { name: '', cells: [], stats: [], rems: [], legend: [], colors: [] };
+  const h = s.habits.find((x) => x.id === s.hid);
+  if (h) {
+    const goal = h.goal, v = this.series(h);
+    const put = (val) => this.setState({ cell: null, logs: { ...s.logs, [h.id]: { ...(s.logs[h.id] || {}), [today]: Math.max(0, Math.round(val * 100) / 100) } } });
+    let streak = v[181] >= goal ? 1 : 0;
+    for (let i = 180; i >= 0 && v[i] >= goal; i--) streak++;
+    const last = v.slice(182 - 105), used = last.filter((x) => x > 0), weekSum = Math.round(v.slice(175).reduce((a, b) => a + b, 0) * 100) / 100;
+    const sel = s.cell === null ? 181 : s.cell;
+    const rems = s.rems[h.id] || [];
+    const putRems = (r) => this.setState({ rems: { ...s.rems, [h.id]: r } });
+    const avg = used.reduce((a, b) => a + b, 0) / (used.length || 1);
+    const rgb = this.colors()[h.color] || this.colors().green;
+    d = {
+      name: h.name, color: 'rgb(' + rgb + ')', today: this.fmt(v[181]), goal: this.fmt(goal) + ' ' + h.unit, pct: Math.round(v[181] / goal * 100),
+      addLabel: '+ ' + this.fmt(h.step) + ' ' + h.unit, subLabel: '− ' + this.fmt(h.step), add: () => put(v[181] + h.step), sub: () => put(v[181] - h.step),
+      cells: last.map((x, k) => { const i = 77 + k; return { wait: (320 + k * 22) + 'ms', bg: this.heat(h.color, this.level(x, goal)), ring: i === sel ? '0 0 0 2px var(--ink)' : 'none', tip: this.dateLabel(today - (181 - i)) + ' ' + this.fmt(x) + ' ' + h.unit, pick: set({ cell: i }) }; }),
+      tip: this.dateLabel(today - (181 - sel)) + ' · ' + this.fmt(v[sel]) + ' ' + h.unit,
+      legend: [0, 1, 2, 3, 4].map((l) => ({ id: l, bg: this.heat(h.color, l) })),
+      colors: Object.entries(this.colors()).map(([name, c]) => ({ id: name, name, bg: 'rgb(' + c + ')', ring: h.color === name ? '0 0 0 2px var(--bg), 0 0 0 4px var(--ink)' : 'none', pick: () => patchHabit(h.id, { color: name }) })),
+      stats: [{ label: 'Goal streak', value: streak + ' days' }, { label: 'Check-ins (15 weeks)', value: used.length + ' days' }, { label: 'Average per active day', value: this.fmt(avg >= 50 ? Math.round(avg) : Math.round(avg * 100) / 100) + ' ' + h.unit }, { label: 'Days at goal', value: last.filter((x) => x >= goal).length + ' days' }],
+      week: this.fmt(weekSum), weekGoal: this.fmt(goal * 7) + ' ' + h.unit, weekPct: Math.min(100, Math.round(weekSum / (goal * 7) * 100)),
+      goalUp: () => patchHabit(h.id, { goal: goal + h.step }), goalDown: () => patchHabit(h.id, { goal: Math.max(h.step, goal - h.step) }),
+      rems: rems.map((r, i) => ({ id: r.t, t: r.t, label: r.on ? 'On' : 'Off', aria: 'Reminder ' + r.t + (r.on ? ' on' : ' off'), bg: r.on ? 'var(--dark)' : 'var(--soft)', fg: r.on ? 'var(--ondark)' : 'var(--mut)', toggle: () => putRems(rems.map((x, j) => j === i ? { ...x, on: !x.on } : x)) })),
+      addRem: () => { const next = ['09:00', '13:00', '18:00', '21:00', '07:00', '22:00'].find((t) => !rems.some((r) => r.t === t)); if (next) putRems(rems.concat([{ t: next, on: true }])); },
+      edit: () => habitForm(h), remove: () => removeHabit(h)
+    };
+  }
+  if (h) d.stats = d.stats.map((x) => ({ ...x, id: x.label, value: x.value.replace(/^1 days$/, '1 day') }));
+  const series = s.habits.map((x) => ({ v: this.series(x), g: x.goal }));
+  const score = (i) => series.filter((x) => x.v[i] >= x.g).length;
+  const perf = Array.from({ length: 18 }, (_, k) => { const n = score(164 + k), filled = series.length ? Math.round(n / series.length * 6) : 0; return { id: k, sq: [5, 4, 3, 2, 1, 0].map((row) => ({ c: row < filled ? 'var(--dark)' : 'var(--soft)' })) }; });
   const sum = (from) => Array.from({ length: 7 }, (_, k) => score(from + k)).reduce((x, y) => x + y, 0);
-  const prev = sum(168) || 1, change = Math.round((sum(175) - prev) / prev * 100);
-  const delta = (change >= 0 ? '▲ +' : '▼ ') + change + '%';
+  const prev = sum(168), change = prev ? Math.round((sum(175) - prev) / prev * 100) : 0;
+  const delta = prev ? (change >= 0 ? '▲ +' : '▼ ') + change + '%' : '';
 
+  // ---- project and habit forms ----
+  const sh = s.sheet;
+  let form = { chips: [], presets: [], colors: [] };
+  if (sh) {
+    const put = (o) => this.setState({ sheet: { ...sh, ...o } });
+    const chip = (text, on, pick) => ({ id: text, label: text, pick, bg: on ? 'var(--dark)' : 'var(--soft)', fg: on ? 'var(--ondark)' : 'var(--ink)' });
+    const isHabit = sh.kind === 'habit';
+    const presets = [['Incline walking', 'steps', 19000, 1000, 'green'], ['Water', 'ml', 2000, 250, 'blue'], ['Reading', 'pages', 20, 5, 'orange'], ['Meditation', 'min', 10, 5, 'purple']];
+    form = {
+      title: (sh.id ? 'Edit ' : 'New ') + sh.kind, isHabit, isProject: sh.kind === 'project', name: sh.name, why: sh.why || '', goal: sh.goal || '', step: sh.step || '', error: sh.error, saveLabel: sh.id ? 'Save' : 'Add ' + sh.kind, namePh: isHabit ? 'Habit name' : sh.kind === 'folder' ? 'Folder name' : 'Project name',
+      typeName: (e) => put({ name: e.target.value, error: '' }), typeWhy: (e) => put({ why: e.target.value }), typeGoal: (e) => put({ goal: e.target.value, error: '' }), typeStep: (e) => put({ step: e.target.value, error: '' }),
+      hasPresets: isHabit && !sh.id, presets: presets.map((p) => ({ id: p[0], label: p[0], pick: () => put({ name: p[0], unit: p[1], goal: String(p[2]), step: String(p[3]), color: p[4], error: '' }) })),
+      chips: sh.kind === 'folder' ? [] : isHabit ? ['steps', 'ml', 'pages', 'min', 'hr', 'times'].map((u) => chip(u, sh.unit === u, () => put({ unit: u }))) : ['Study', 'Work', 'Want', 'Personal'].map((t) => chip(t, sh.type === t, () => put({ type: t }))),
+      colors: Object.entries(this.colors()).map(([name, c]) => ({ id: name, name, bg: 'rgb(' + c + ')', ring: sh.color === name ? '0 0 0 2px var(--bg), 0 0 0 4px var(--ink)' : 'none', pick: () => put({ color: name }) })),
+      save: () => {
+        const name = sh.name.trim();
+        if (!name) { put({ error: 'Type a name first.' }); return; }
+        if (sh.kind === 'folder') { this.setState({ sheet: null, folders: s.folders.concat([{ id: this.newId('f'), name }]) }); }
+        else if (isHabit) {
+          const goal = Number(sh.goal), step = Number(sh.step);
+          if (!(goal > 0) || !(step > 0)) { put({ error: 'Goal and tap amount must be numbers above 0.' }); return; }
+          const item = { id: sh.id || this.newId('h'), name, unit: sh.unit, goal, step, color: sh.color };
+          this.setState({ sheet: null, habits: sh.id ? s.habits.map((x) => x.id === sh.id ? item : x) : s.habits.concat([item]) });
+        } else {
+          const item = { id: sh.id || this.newId('p'), name, why: sh.why.trim(), type: sh.type, sections: (proj(sh.id) || {}).sections || [] };
+          this.setState({ sheet: null, projects: sh.id ? s.projects.map((x) => x.id === sh.id ? item : x) : s.projects.concat([item]) });
+        }
+      }
+    };
+  }
+
+  // ---- back one level ----
+  const DEPTH = { home: 0, projects: 1, notes: 1, calendar: 1, habits: 1, project: 2, habit: 2, note: 3 };
+  if (this.shown !== screen) {
+    this.dirClass = this.shown !== undefined && DEPTH[screen] < DEPTH[this.shown] ? ' mx-isback' : '';
+    if (screen === 'note') this.noteFrom = this.shown;
+    this.shown = screen;
+  }
+  this.backPatch = screen === 'home' ? null
+    : screen === 'note' ? { screen: ['project', 'calendar', 'home'].includes(this.noteFrom) ? this.noteFrom : 'notes', menu: null }
+    : screen === 'project' ? { screen: 'projects' } : screen === 'habit' ? { screen: 'habits' }
+    : screen === 'notes' && s.folder ? { folder: null } : { screen: 'home', day: null };
+
+  // ---- add and edit task ----
   const navOn = screen === 'project' ? 'projects' : screen === 'habit' ? 'habits' : screen === 'note' ? 'notes' : screen;
   const icons = { notes: 'M6 3h9l4 4v14H6zM9 12h7M9 16h7', home: 'M4 11 12 4l8 7v9h-5v-5H9v5H4z', projects: 'M3 7h6l2 2h10v10H3z', calendar: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', habits: 'M11 4a8 8 0 1 0 9 9h-9zM14 3v7h7a7 7 0 0 0-7-7z' };
-  const nav = [['home', 'Home'], ['projects', 'Projects'], ['notes', 'Notes'], ['calendar', 'Schedule'], ['habits', 'Habits']].map((n) => { const on = navOn === n[0]; return { label: n[1], d: icons[n[0]], bg: on ? 'var(--raise)' : 'transparent', fg: on ? 'var(--ink)' : 'var(--mut)', sh: on ? 'var(--sh)' : 'none', fill: on && n[0] === 'home' ? 'currentColor' : 'none', go: set({ screen: n[0], day: null, quick: false }) }; });
-
+  const nav = [['home', 'Home'], ['projects', 'Projects'], ['notes', 'Notes'], ['calendar', 'Schedule'], ['habits', 'Habits']].map((n) => { const on = navOn === n[0]; return { id: n[0], label: n[1], d: icons[n[0]], bg: on ? 'var(--raise)' : 'transparent', fg: on ? 'var(--ink)' : 'var(--mut)', sh: on ? 'var(--sh)' : 'none', fill: on && n[0] === 'home' ? 'currentColor' : 'none', go: () => { this.closeRows(); this.setState({ screen: n[0], day: null, quick: false, sheet: null, menu: null }); } }; });
   const f = s.f;
   const putF = (o) => this.setState({ f: { ...f, ...o } });
-  const parsed = this.parse(s.qText);
-  const pDay = this.dayOf(s.qText);
-  const effDay = f.day !== null && f.day !== undefined ? f.day || null : pDay || f.def || null;
-  const effTime = f.time || parsed.find((x) => /^\d{1,2}:\d{2}$/.test(x)) || '';
-  const dateText = effDay ? this.rel(effDay) : '';
-  const opt = (label, on, pick) => ({ label, pick, bg: on ? 'var(--dark)' : 'var(--soft)', fg: on ? 'var(--ondark)' : 'var(--ink)' });
+  const editing = s.editId !== null;
+  const typed = editing ? this.scan('') : this.scan(s.qText);
+  const tagged = this.findProject(typed.tag);
+  const pid = f.pid || (tagged ? tagged.id : '');
+  const effDay = f.day !== null && f.day !== undefined ? f.day || null : typed.day || f.def || null;
+  const effTime = f.time || typed.time;
+  const repeat = f.repeat === 'none' ? '' : f.repeat || typed.repeat;
+  const days = f.days && f.days.length ? f.days : typed.days;
+  const every = f.repeat && f.repeat !== typed.repeat ? 1 : typed.repeat ? typed.every : (editing ? (s.tasks.find((t) => t.id === s.editId) || {}).every || 1 : 1);
+  const dur = f.dur || typed.dur;
+  const prio = f.prio < 4 ? f.prio : typed.prio || 4;
+  const rem = f.rem || typed.rem;
+  const sec = f.sec || typed.sec;
+  const opt = (text, on, pick) => ({ id: text, label: text, pick, bg: on ? 'var(--dark)' : 'var(--soft)', fg: on ? 'var(--ondark)' : 'var(--ink)' });
   const remOpts = ['', 'At time', '10 min before', '30 min before', '1 hour before', '1 day before'];
-  const projNames = { '': 'No project', stat: 'Statistics', ind: 'Indicator', side: 'Side project' };
-  const tool = (id, label, d, set_) => ({ label, d, open: set({ panel: s.panel === id ? '' : id }), bg: s.panel === id || set_ ? 'var(--dark)' : 'var(--soft)', fg: s.panel === id || set_ ? 'var(--ondark)' : 'var(--ink)' });
+  const tool = (id, text, path, on) => ({ id, label: text, d: path, open: set({ panel: s.panel === id ? '' : id }), bg: s.panel === id || on ? 'var(--dark)' : 'var(--soft)', fg: s.panel === id || on ? 'var(--ondark)' : 'var(--ink)' });
+  const chosen = proj(pid);
   const tools = [
-    tool('date', dateText || 'Date', 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', !!dateText),
+    tool('date', effDay ? this.rel(effDay) : 'Date', 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', !!effDay),
     tool('time', effTime || 'Time', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', !!effTime),
-    tool('rem', f.rem || 'Reminder', 'M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4', !!f.rem),
-    tool('prio', f.prio < 4 ? 'P' + f.prio : 'Priority', 'M5 21V4h11l-2 4 2 4H5', f.prio < 4),
-    tool('proj', f.pid ? projNames[f.pid] : 'Project', 'M3 7h6l2 2h10v10H3z', !!f.pid)
+    tool('rem', rem || 'Reminder', 'M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4', !!rem),
+    tool('repeat', repeat ? this.repeatLabel({ repeat, days, every, due: effDay }) : 'Repeat', PATHS.repeat, !!repeat),
+    tool('dur', dur ? this.durationLabel(dur) : 'Duration', PATHS.dur, !!dur),
+    tool('prio', prio < 4 ? 'P' + prio : 'Priority', 'M5 21V4h11l-2 4 2 4H5', prio < 4),
+    tool('proj', chosen ? chosen.name : 'Project', 'M3 7h6l2 2h10v10H3z', !!chosen)
   ];
-  const options = s.panel === 'date' ? [['Today', today], ['Tomorrow', today + 1], ['Fri ' + this.at(this.next(5)).getUTCDate(), this.next(5)], ['No date', 0]].map((o) => opt(o[0], effDay === (o[1] || null) && !!o[1], () => putF({ day: o[1], iso: '' })))
+  if (chosen && ((chosen.sections || []).length || sec)) tools.push(tool('sec', sec || 'Section', PATHS.folder, !!sec));
+  const options = s.panel === 'date' ? [['Today', today], ['Tomorrow', today + 1], ['Fri ' + this.at(this.next(5)).getUTCDate(), this.next(5)], ['No date', 0]].map((o) => opt(o[0], effDay === (o[1] || null) && !!o[1], () => putF({ day: o[1], iso: o[1] ? this.iso(o[1]) : '' })))
     : s.panel === 'time' ? ['09:00', '13:00', '18:00', ''].map((t) => opt(t || 'No time', !!t && effTime === t, () => putF({ time: t })))
-    : s.panel === 'rem' ? remOpts.map((r) => opt(r || 'None', f.rem === r, () => putF({ rem: r })))
-    : s.panel === 'prio' ? [1, 2, 3, 4].map((p) => opt('P' + p, f.prio === p, () => putF({ prio: p })))
-    : s.panel === 'proj' ? Object.keys(projNames).map((k) => opt(projNames[k], f.pid === k, () => putF({ pid: k })))
+    : s.panel === 'rem' ? remOpts.map((r) => opt(r || 'None', rem === r, () => putF({ rem: r })))
+    : s.panel === 'prio' ? [1, 2, 3, 4].map((p) => opt('P' + p, prio === p, () => putF({ prio: p })))
+    : s.panel === 'repeat' ? [['none', 'No repeat'], ['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly']].map((o) => opt(o[1], (repeat || 'none') === o[0], () => putF({ repeat: o[0], days: [] })))
+    : s.panel === 'dur' ? [0.25, 0.5, 0.75, 1, 2].map((x) => opt(this.durationLabel(x), dur === x, () => putF({ dur: dur === x ? 0 : x })))
+    : s.panel === 'proj' ? [{ id: '', name: 'No project' }].concat(s.projects).map((p) => opt(p.name, pid === p.id, () => putF({ pid: p.id, sec: '' })))
+    : s.panel === 'sec' ? [''].concat((chosen && chosen.sections) || []).map((n) => opt(n || 'No section', sec === n, () => putF({ sec: n })))
     : [];
-  const durations = [[0.5, '30m'], [1, '1h'], [2, '2h']].map((d) => opt(d[1], f.dur === d[0], () => putF({ dur: d[0] })));
-  const blank = { day: null, iso: '', time: '', dur: 1, prio: 4, pid: '', rem: '', desc: '', photo: '' };
-  const openQuick = () => this.setState({ quick: true, panel: '', toast: '', f: { ...blank, def: screen === 'calendar' ? day : null, pid: screen === 'project' ? s.pid : '' } });
-  const saveQuick = () => {
-    const title = s.qText.replace(/พรุ่งนี้|tomorrow|next week|สัปดาห์หน้า|อาทิตย์หน้า|วันนี้|today|\b\d{1,2}:\d{2}\b|#\S+/gi, '').trim();
-    if (!title) { this.setState({ toast: 'Type a task name first.' }); return; }
-    const tag = (s.qText.match(/#(\S+)/) || [])[1];
-    const pid = f.pid || ({ study: 'stat', 'เรียน': 'stat', work: 'ind', 'งาน': 'ind', want: 'side', 'อยากทำ': 'side' })[tag] || null;
-    const id = s.tasks.length + 1;
-    const placed = { ...s.placed };
-    const onSchedule = effDay !== null && effDay >= today && !!effTime;
-    if (onSchedule) {
-      const hmv = effTime.split(':'), at = Number(hmv[0]) + Number(hmv[1]) / 60;
-      placed[effDay] = (placed[effDay] || []).concat([['t' + id, at, f.dur, ({ stat: 's', ind: 'w', side: 'n' })[pid] || 'p', title, f.desc || 'No description.', f.photo, f.rem]]);
+  const weekdays = [1, 2, 3, 4, 5, 6, 0].map((n) => { const name = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][n], picked = days.length ? days : [this.at(effDay || today).getUTCDay()], on = picked.includes(n); return { id: n, name, label: name.slice(0, 2), bg: on ? 'var(--dark)' : 'var(--soft)', fg: on ? 'var(--ondark)' : 'var(--ink)', pick: () => { const nextDays = on ? picked.filter((d) => d !== n) : picked.concat([n]); putF({ repeat: 'weekly', days: nextDays.length ? nextDays : [n] }); } }; });
+  const blank = { sec: '', repeat: '', days: [], day: null, iso: '', time: '', dur: 0, prio: 4, pid: '', rem: '', desc: '', photo: '' };
+  // suggestions while typing #project or /section
+  const word = editing ? '' : (s.qText.match(/(?:^|\s)([#\/][^\s#\/]*)$/) || [])[1] || '';
+  const drop = (patch) => this.setState({ qText: s.qText.slice(0, s.qText.length - word.length), f: { ...f, ...patch } });
+  const stem = word.slice(1).toLowerCase();
+  const suggestions = !word ? []
+    : word[0] === '#' ? s.projects.filter((p) => p.name.toLowerCase().includes(stem)).slice(0, 6).map((p) => ({ id: p.id, label: '# ' + p.name, pick: () => drop({ pid: p.id, sec: '' }) }))
+    : ((proj(f.pid || (tagged || {}).id) || {}).sections || []).filter((n) => n.toLowerCase().includes(stem)).slice(0, 6).map((n) => ({ id: n, label: '/ ' + n, pick: () => drop({ sec: n }) }));
+  const openQuick = () => this.setState({ quick: true, panel: '', toast: '', qText: '', editId: null, f: { ...blank, def: screen === 'calendar' ? day : null, pid: screen === 'project' ? s.pid : '' } });
+  const commit = (parsed, choice, editId) => {
+    // choice: the values to save, already merged from buttons and typed words
+    const item = editId !== null && editId !== undefined ? s.tasks.find((t) => t.id === editId) : null;
+    const project = choice.pid ? proj(choice.pid) : null;
+    let title = item ? s.qText : parsed.title;
+    // words we could not use stay in the title, so nothing typed is lost
+    if (!item && parsed.tag && !this.findProject(parsed.tag)) title += ' #' + parsed.tag;
+    if (!item && parsed.sec && !project) title += ' /' + parsed.sec;
+    title = title.trim();
+    if (!title) { this.say('Type a task name first.'); return false; }
+    let section = project ? choice.sec : '', added = '';
+    let projects = s.projects;
+    if (section) {
+      const known = (project.sections || []).find((n) => n.toLowerCase() === section.toLowerCase());
+      if (known) section = known;
+      else { added = section; projects = s.projects.map((p) => p.id === project.id ? { ...p, sections: (p.sections || []).concat([section]) } : p); }
     }
-    this.setState({ quick: false, qText: '', panel: '', all: true, placed, day: onSchedule && screen === 'calendar' ? effDay : s.day, ev: onSchedule ? 't' + id : s.ev,
-      tasks: s.tasks.concat([{ id, pid, g: 'do', title, due: effDay, time: effTime, done: false, prio: f.prio, photo: f.photo, rem: f.rem }]),
-      toast: 'Added “' + title + '”' + (f.rem ? ' · reminder ' + f.rem.toLowerCase() : '') });
-    clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => this.setState({ toast: '' }), 3200);
+    const time = choice.time ? choice.time.padStart(5, '0') : '';
+    let due = choice.day || (time || choice.repeat ? today : null);
+    if (choice.repeat === 'weekly' && choice.days.length && !choice.days.includes(this.at(due).getUTCDay())) due = this.nextDue({ due, repeat: 'weekly', days: choice.days, every: 1 });
+    const data = { pid: choice.pid || null, sec: section, title, due, time, dur: choice.dur, repeat: choice.repeat, days: choice.repeat === 'weekly' ? choice.days : [], every: choice.every, prio: choice.prio, photo: choice.photo, rem: choice.rem, desc: choice.desc };
+    const id = item ? item.id : this.newId('t');
+    this.setState({ quick: false, search: false, sq: '', qText: '', panel: '', editId: null, projects, tasks: item ? s.tasks.map((t) => t.id === id ? { ...t, ...data } : t) : s.tasks.concat([{ id, done: false, ...data }]) });
+    this.say((item ? 'Saved “' : 'Added “') + title + '”' + (added ? ' · new section ' + added : '') + (choice.rem ? ' · reminder ' + choice.rem.toLowerCase() : ''));
+    return true;
   };
-  const sheet = {
-    f, tools, options, durations, hasPanel: !!s.panel, isDatePanel: s.panel === 'date', isTimePanel: s.panel === 'time', toast: s.toast,
-    hintText: f.rem && !effTime && f.rem !== '1 day before' ? 'Set a time so the reminder knows when to fire.' : '',
-    typeDesc: (e) => putF({ desc: e.target.value }), typeDate: (e) => { const v = e.target.value, p = v.split('-').map(Number); putF({ iso: v, day: v ? this.num(p[0], p[1] - 1, p[2]) : null }); }, typeTime: (e) => putF({ time: e.target.value }),
-    removePhoto: () => putF({ photo: '' }),
-    pickPhoto: (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; shrink(file, (url) => this.setState({ f: { ...this.state.f, photo: url } })); }
+  const saveQuick = () => commit(typed, { pid, sec, day: effDay, time: effTime, repeat, days, every, dur, prio, rem, photo: f.photo, desc: f.desc }, s.editId);
+
+  // ---- quick search: find anything, or add it ----
+  let results = [];
+  const closeSearch = () => this.setState({ search: false, sq: '' });
+  const openSearch = () => {
+    const el = this.root && this.root.querySelector && this.root.querySelector('.mx-qs input');
+    if (el) el.focus();
+    this.setState({ search: true, sq: '', radial: false, toast: '' });
   };
+  const go = (name) => () => { this.closeRows(); this.setState({ screen: name, search: false, radial: false, sq: '', day: null, menu: null }); };
+  const here = screen === 'project' ? s.pid : '', onCal = screen === 'calendar' ? day : null;
+  const addNote = (title) => { const id = this.newId('n'); this.setState({ notes: [{ id, title, pid: here || null, task: null, blocks: [] }].concat(s.notes), nid: id, screen: 'note', search: false, sq: '', menu: null }); };
+  if (s.search) {
+    const q = s.sq.trim();
+    const row = (id, label, sub, color, run) => ({ id, label, sub, color, run });
+    const pages = [['home', 'Home'], ['projects', 'Projects'], ['notes', 'Notes'], ['calendar', 'Schedule'], ['habits', 'Habits']];
+    if (q) {
+      const p = this.scan(q), to = this.findProject(p.tag) || proj(here);
+      const choice = { pid: to ? to.id : '', sec: p.sec, day: p.day || onCal, time: p.time, repeat: p.repeat, days: p.days, every: p.every, dur: p.dur, prio: p.prio || 4, rem: p.rem, photo: '', desc: '' };
+      const preview = [to ? '# ' + to.name : '', choice.day ? this.rel(choice.day) : '', p.time, p.repeat ? this.repeatLabel(p) : ''].filter(Boolean).join(' · ') || 'No date';
+      if (p.title) results.push(row('add', 'Add task “' + p.title + '”', preview, 'var(--ink)', () => commit(p, choice, null)));
+      results.push(row('details', 'Add with details', 'Open the full form', 'var(--mut)', () => this.setState({ search: false, sq: '', quick: true, panel: '', editId: null, qText: q, f: { ...blank, def: onCal, pid: here } })));
+      results.push(row('note', 'New note “' + q + '”', 'Opens a blank note', 'var(--mut)', () => addNote(q)));
+      const found_ = [];
+      const words = p.title || q;
+      const push = (score, item) => { if (score) found_.push({ score, item }); };
+      s.tasks.forEach((t) => push(this.matchScore(words, t.title), row(t.id, t.title, 'Task · ' + this.taskMeta(t), kind(t.pid)[1], () => { this.setState({ search: false, sq: '', pop: t.id, popDay: t.due ?? null }); })));
+      s.notes.forEach((n) => push(this.matchScore(words, n.title) || (n.blocks.some((b) => (b.t || '').toLowerCase().includes(words.toLowerCase())) ? 20 : 0), row(n.id, n.title || 'Untitled', 'Note', kind(n.pid)[1], () => this.setState({ search: false, sq: '', nid: n.id, screen: 'note', menu: null }))));
+      s.projects.forEach((p_) => push(this.matchScore(words, p_.name), row(p_.id, p_.name, 'Project', typeColor[p_.type], () => this.setState({ search: false, sq: '', pid: p_.id, screen: 'project' }))));
+      s.habits.forEach((h_) => push(this.matchScore(words, h_.name), row(h_.id, h_.name, 'Habit', 'rgb(' + (this.colors()[h_.color] || this.colors().green) + ')', () => this.setState({ search: false, sq: '', hid: h_.id, screen: 'habit', cell: null }))));
+      pages.forEach((x) => push(this.matchScore(words, x[1]) >= 60 ? 10 : 0, row('go' + x[0], 'Go to ' + x[1], 'Page', 'var(--mut)', go(x[0]))));
+      results = results.concat(found_.sort((a_, b_) => b_.score - a_.score).slice(0, 8).map((x) => x.item));
+    } else {
+      results = [row('details', 'Add task', 'Open the full form', 'var(--ink)', () => this.setState({ search: false, quick: true, panel: '', editId: null, qText: '', f: { ...blank, def: onCal, pid: here } })), row('note', 'New note', 'Opens a blank note', 'var(--mut)', () => addNote(''))].concat(pages.map((x) => row('go' + x[0], 'Go to ' + x[1], 'Page', 'var(--mut)', go(x[0]))));
+    }
+  }
+  const radial = [['projects', 'Projects'], ['notes', 'Notes'], ['calendar', 'Schedule'], ['habits', 'Habits'], ['home', 'Home']].map((n) => {
+    const wide = n[0] === 'home';
+    return { id: n[0], label: n[1], d: icons[n[0]], tab: s.radial ? 0 : -1, bg: navOn === n[0] ? 'var(--soft)' : 'var(--solid)', go: go(n[0]),
+      span: wide ? '1 / -1' : 'auto', h: wide ? '46px' : '74px', dir: wide ? 'row' : 'column', align: wide ? 'center' : 'flex-start', justify: wide ? 'center' : 'space-between' };
+  });
+
+  const taskMarks = s.quick && !editing ? this.marks(s.qText) : { parts: [] };
+  const searchMarks = s.search ? this.marks(s.sq) : { parts: [], labels: [] };
+  const syncMarks = (e) => { const el = e.target, back = el.previousSibling; setTimeout(() => { if (back) back.scrollLeft = el.scrollLeft; }, 0); };
+
+  const linkedNote = editing ? s.notes.find((n) => n.task === s.editId) : null;
+  const editNote = linkedNote ? { title: linkedNote.title || 'Untitled', preview: linkedNote.blocks.map((b) => b.t).filter(Boolean).join(' ').replace(/\[\[|\]\]/g, ''), open: () => this.setState({ quick: false, editId: null, qText: '', nid: linkedNote.id, screen: 'note', menu: null }) } : { title: '' };
 
   return {
-    ...sheet,
-    themeClass: theme === 'dark' ? 'mx-dk' : 'mx-lt', h: this.props.height || 844,
+    editNote, toolWrap: editing ? 'wrap' : 'nowrap', sheetClass: editing ? 'mx-sheet mx-editpop' : 'mx-sheet', sheetSide: editing ? '14px' : '8px', sheetTop: editing ? '40px' : 'auto', sheetBottom: editing ? 'auto' : '8px', sheetRadius: editing ? '26px' : '30px 30px 42px 42px',
+    taskParts: taskMarks.parts, searchParts: searchMarks.parts, searchLabels: searchMarks.labels,
+    f, tools, options, weekdays, suggestions, pop, hasPop: !!pt, results, radial, hasRadial: !!s.radial, closeRadial: set({ radial: false }),
+    search: s.search, searchOpacity: s.search ? 1 : 0, searchEvents: s.search ? 'auto' : 'none', searchTab: s.search ? 0 : -1, sq: s.sq, typeSq: (e) => { syncMarks(e); this.setState({ sq: e.target.value }); }, openSearch, closeSearch,
+    sqKey: (e) => { if (e.key === 'Escape') closeSearch(); if (e.key === 'Enter' && !(e.nativeEvent && e.nativeEvent.isComposing) && results[0]) { e.preventDefault(); results[0].run(); } }, isWeekly: s.panel === 'repeat' && repeat === 'weekly', hasPanel: !!s.panel, sorts, sortLabel, sortOpen: s.sortOpen, toggleSort: set({ sortOpen: !s.sortOpen }), isDatePanel: s.panel === 'date', isTimePanel: s.panel === 'time',
+    hintText: f.rem && !effTime && f.rem !== '1 day before' ? 'Set a time so the reminder knows when to fire.' : '',
+    typeDesc: (e) => putF({ desc: e.target.value }), typeDate: (e) => { const v = e.target.value, p = v.split('-').map(Number); putF({ iso: v, day: v ? this.num(p[0], p[1] - 1, p[2]) : 0 }); }, typeTime: (e) => putF({ time: e.target.value }),
+    removePhoto: () => putF({ photo: '' }),
+    pickData: (e) => { const input = e.target, file = input.files && input.files[0]; if (!file) return; file.text().then((t) => { input.value = ''; this.importData(t); }); },
+    pickPhoto: (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; shrink(file, (url) => this.setState({ f: { ...this.state.f, photo: url } })); },
+    themeClass: (theme === 'dark' ? 'mx-dk' : 'mx-lt') + ' mx-s-' + screen + (this.dirClass || ''), canBack: !!this.backPatch && !s.quick && !s.sheet && !pt && !s.search && !s.moving, goBack: () => this.goBack(), radClass: s.radial ? 'mx-rad open' : 'mx-rad', todayLabel: this.wd(today) + ' ' + this.at(today).getUTCDate() + ' ' + this.mon(today), h: this.props.height || 844,
     toggleTheme: set({ theme: theme === 'dark' ? 'light' : 'dark' }),
-    isHome: screen === 'home', isProjects: screen === 'projects', isProject: screen === 'project', isCal: screen === 'calendar', isHabits: screen === 'habits', isHabit: screen === 'habit',
-    goProjects: set({ screen: 'projects' }), goHabits: set({ screen: 'habits' }), goHome: set({ screen: 'home' }), goCal: set({ screen: 'calendar' }),
-    isNotes: screen === 'notes', isNote: screen === 'note', noteList, noNotes: noteList.length === 0, nq: s.nq, typeNoteSearch: (e) => this.setState({ nq: e.target.value }), curNotes, note, goNotes: set({ screen: 'notes' }),
-    newNote: () => { const id = 'n' + (s.notes.length + 1); this.setState({ notes: [{ id, title: '', pid: null, task: null, blocks: [] }].concat(s.notes), nid: id, screen: 'note', menu: null }); this.focusNext = { id: 'title' }; },
-    menuGroups, menuEmpty: mi >= 0 && match.length === 0, showNav: screen !== 'note', rootRef: this.rootRef || (this.rootRef = (el) => { this.root = el; }),
-    week, monthLabel, stamp: this.at(today).getUTCDate() + ' ' + this.mon(today) + ' ' + this.at(today).getUTCFullYear() + ' at ' + String(this.now().getHours()).padStart(2, '0') + ':' + String(this.now().getMinutes()).padStart(2, '0'), rows, projects, cur: allProjects.find((p) => p.id === s.pid), habits, d, nav, perf, delta,
-    todayTasks, noTasks: todayTasks.length === 0, allLabel: s.all ? 'Show less' : 'See all', toggleAll: set({ all: !s.all }), q: s.q, typeSearch: (e) => this.setState({ q: e.target.value }),
-    quick: s.quick, openQuick, closeQuick: set({ quick: false, qText: '', panel: '' }),
-    qText: s.qText, typeQuick: (e) => this.setState({ qText: e.target.value }),
-    voice: set({ qText: 'Tomorrow 10:00 read paper #study' }),
-    saveQuick
+    isHome: screen === 'home', isProjects: screen === 'projects', isProject: screen === 'project', isCal: screen === 'calendar', isHabits: screen === 'habits', isHabit: screen === 'habit', isNotes: screen === 'notes', isNote: screen === 'note',
+    goProjects: set({ screen: 'projects' }), goHabits: set({ screen: 'habits' }), goHome: set({ screen: 'home' }), goCal: set({ screen: 'calendar' }), goNotes: set({ screen: 'notes', menu: null }),
+    newProject: () => projectForm(null), newHabit: () => habitForm(null), sheet: !!sh, form, closeSheet: set({ sheet: null }),
+    ...folderProps, noteList: shownNotes, noNotes: notesInView === 0 && view_ !== 'folders', noNotesText: !s.notes.length ? 'No notes yet. Press New note to write one.' : openFolder ? 'This folder is empty.' : 'No notes match. Try another word.', nq: s.nq, typeNoteSearch: (e) => this.setState({ nq: e.target.value }), curNotes, note,
+    newNote: () => { const id = this.newId('n'), custom = s.folders.some((f_) => f_.id === s.folder) ? s.folder : null, inProject = s.folder && s.folder.startsWith('p:') ? s.folder.slice(2) : null; this.setState({ notes: [{ id, title: '', folder: custom, pid: inProject, task: null, blocks: [] }].concat(s.notes), nid: id, screen: 'note', menu: null }); this.focusNext = { id: 'title' }; },
+    newProjectNote: () => { const id = this.newId('n'); this.setState({ notes: [{ id, title: '', pid: s.pid, task: null, blocks: [] }].concat(s.notes), nid: id, screen: 'note', menu: null }); this.focusNext = { id: 'title' }; },
+    menuGroups, menuEmpty: mi >= 0 && match.length === 0, showNav: screen !== 'note' && !s.quick && !s.sheet && !pt && !s.search && !movingNote, rootRef: this.rootRef || (this.rootRef = (el) => { this.root = el; }),
+    week, monthLabel, stamp: this.at(today).getUTCDate() + ' ' + this.mon(today) + ' ' + this.at(today).getUTCFullYear() + ' at ' + String(this.now().getHours()).padStart(2, '0') + ':' + String(this.now().getMinutes()).padStart(2, '0'),
+    rows, events, gaps, canvas, line, zones, hourMarks, hasNow, nowTop, allDay, hasAllDay: allDay.length > 0, projects, noProjects: s.projects.length === 0, cur, habits, noHabits: s.habits.length === 0, d, perf, delta,
+    todayTasks, noTasks: todayTasks.length === 0, noTasksText: !s.tasks.length ? 'No tasks yet. Press + to add your first one.' : s.q ? 'No matching tasks. Try another word.' : 'Nothing in this list.', hasTasks: todayTasks.length > 0,
+    q: s.q, typeSearch: (e) => this.setState({ q: e.target.value }),
+    toast: s.toast, canUndo: s.undo, undo: () => { if (this.backup) this.setState({ ...this.backup, toast: '', undo: false }); this.backup = null; },
+    quick: s.quick, openQuick, closeQuick: set({ quick: false, qText: '', panel: '', editId: null }), sheetTitle: editing ? 'Edit task' : 'Add task', saveLabel: editing ? 'Save' : 'Add task',
+    qText: s.qText, typeQuick: (e) => { syncMarks(e); this.setState({ qText: e.target.value }); }, saveQuick
   };
 }
 }
 
 
-const STORE = 'few-os-v2';
+const DEMO = !window.ReactNativeWebView && /[?&]demo/.test(location.search);
+const STORE = DEMO ? 'few-os-demo2' : 'few-os-v3';
 const NATIVE = window.ReactNativeWebView;
-const KEEP = ['tasks', 'notes', 'logs', 'goals', 'rems', 'placed', 'theme', 'seed'];
+const KEEP = ['tasks', 'notes', 'projects', 'habits', 'logs', 'rems', 'theme', 'folders', 'noteView'];
 class App extends Component {
   constructor(props) {
     super(props);
@@ -711,15 +1398,15 @@ class App extends Component {
     this.seq = saved.seq || 0;
     this.state = { ...this.state, theme: dark ? 'dark' : 'light' };
     KEEP.forEach((k) => { if (saved[k] !== undefined && saved[k] !== null) this.state[k] = saved[k]; });
-    if (!this.state.seed) this.state.seed = this.today();
     this.warned = false;
+    if (saved.tasks) this.seeded = true;
   }
   componentDidMount() { super.componentDidMount && super.componentDidMount(); this.paint(); this.store(); }
   componentDidUpdate(p, s) { super.componentDidUpdate && super.componentDidUpdate(p, s); this.paint(); this.store(); }
   paint() {
     const dark = this.state.theme === 'dark';
-    document.body.style.background = dark ? '#141312' : '#ebe8e3';
-    document.querySelector('meta[name=theme-color]').content = dark ? '#141312' : '#ebe8e3';
+    document.body.style.background = dark ? '#040405' : '#cfd0d5';
+    document.querySelector('meta[name=theme-color]').content = dark ? '#040405' : '#cfd0d5';
   }
   store() {
     const data = { seq: this.seq || 0 };
@@ -733,8 +1420,8 @@ class App extends Component {
     catch (e) { if (!this.warned) { this.warned = true; alert('Phone storage is full. New changes may not be saved. Remove some photos.'); } }
   }
 }
-ReactDOM.createRoot(document.getElementById('app')).render(React.createElement(App, {}));
-if (!NATIVE && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+ReactDOM.createRoot(document.getElementById('app')).render(React.createElement(App, { demo: DEMO }));
+if (!NATIVE && !DEMO && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 
 </script>
 </body>
